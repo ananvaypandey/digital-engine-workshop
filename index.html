@@ -1,0 +1,1596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Engine Workshop - 4 Hour AI Training</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="44" height="44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="32" cy="32" r="10" fill="#F7C948" stroke="#2B3A42" stroke-width="2"/>
+          <circle cx="32" cy="32" r="4" fill="#2B3A42"/>
+          <g fill="#5A7A8A" stroke="#2B3A42" stroke-width="1.5">
+            <rect x="29" y="6" width="6" height="10" rx="2"/><rect x="29" y="48" width="6" height="10" rx="2"/>
+            <rect x="6" y="29" width="10" height="6" rx="2"/><rect x="48" y="29" width="10" height="6" rx="2"/>
+            <rect x="12" y="12" width="6" height="10" rx="2" transform="rotate(-45 15 17)"/>
+            <rect x="46" y="42" width="6" height="10" rx="2" transform="rotate(-45 49 47)"/>
+            <rect x="42" y="12" width="10" height="6" rx="2" transform="rotate(-45 47 15)"/>
+            <rect x="12" y="46" width="10" height="6" rx="2" transform="rotate(-45 17 49)"/>
+          </g>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">Digital Engine Workshop</div>
+        <div class="brand-sub">AI Training for Mechanical Professionals &bull; 4 Hours</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="timer-box" aria-live="polite">
+        <div class="timer-label">Session Timer</div>
+        <div class="timer-display" id="timerDisplay">00:00</div>
+        <div class="timer-controls">
+          <button class="btn btn-small" id="timerStart">Start</button>
+          <button class="btn btn-small btn-muted" id="timerPause">Pause</button>
+          <button class="btn btn-small btn-muted" id="timerReset">Reset</button>
+        </div>
+      </div>
+      <button class="btn btn-muted" id="btnHome" title="Go to Home">Home</button>
+      <button class="btn btn-muted" id="btnPrint" title="Print current view">Print</button>
+      <button class="btn btn-muted" id="btnFont" title="Make text bigger">A+ Bigger</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-heading">Workshop Modules</div>
+      <nav class="module-nav" id="moduleNav">
+        <button class="nav-item active" data-target="home">
+          <span class="nav-num">H</span>
+          <span class="nav-text"><strong>Home</strong><small>Agenda &amp; Start</small></span>
+        </button>
+        <button class="nav-item" data-target="m0">
+          <span class="nav-num">0</span>
+          <span class="nav-text"><strong>Welcome</strong><small>10 min &bull; Warm-up</small></span>
+        </button>
+        <button class="nav-item" data-target="m1">
+          <span class="nav-num">1</span>
+          <span class="nav-text"><strong>Gear 1: LLMs &amp; AI for Data</strong><small>60 min &bull; First Half</small></span>
+        </button>
+        <button class="nav-item" data-target="m2">
+          <span class="nav-num">2</span>
+          <span class="nav-text"><strong>Gear 2: Data Classification</strong><small>40 min &bull; First Half</small></span>
+        </button>
+        <button class="nav-item" data-target="m3">
+          <span class="nav-num">3</span>
+          <span class="nav-text"><strong>Gear 3: Functional Use Cases</strong><small>50 min &bull; Second Half</small></span>
+        </button>
+        <button class="nav-item" data-target="m4">
+          <span class="nav-num">4</span>
+          <span class="nav-text"><strong>Gear 4: Responsible AI</strong><small>45 min &bull; Second Half</small></span>
+        </button>
+        <button class="nav-item" data-target="closing">
+          <span class="nav-num">C</span>
+          <span class="nav-text"><strong>Closing</strong><small>15 min &bull; Recap</small></span>
+        </button>
+      </nav>
+      <div class="sidebar-note">
+        <div class="note-title">Ground Rule</div>
+        <p>Use <strong>only dummy data</strong> in all practicals. Do not type real BHEL data into any outside AI tool.</p>
+      </div>
+    </aside>
+
+    <main class="main" id="mainContent">
+      <!-- HOME -->
+      <section class="page active" id="page-home">
+        <div class="hero">
+          <div class="hero-text">
+            <p class="eyebrow">Welcome to the Workshop</p>
+            <h1>Digital Engine Workshop</h1>
+            <p class="hero-lead">A friendly, hands-on session on using AI safely and usefully in daily work. Think of it like learning a new machine &mdash; we will understand the parts, do a test drive, and learn the safety rules.</p>
+            <div class="hero-badges">
+              <span class="badge">4 Hours</span>
+              <span class="badge">4 Gears (Modules)</span>
+              <span class="badge">Hands-on Practicals</span>
+              <span class="badge">No Computer Fear</span>
+            </div>
+            <div class="hero-actions">
+              <button class="btn btn-primary btn-large" data-goto="m0">Start the Workshop</button>
+              <p class="hero-hint">Tip: You can work in pairs. One person clicks, the other guides.</p>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <div class="gear-cluster" aria-hidden="true">
+              <div class="big-gear">
+                <svg viewBox="0 0 200 200" width="260" height="260" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <g id="tooth"><rect x="92" y="2" width="16" height="28" rx="4" fill="#6B8E9F" stroke="#2B3A42" stroke-width="2"/></g>
+                  </defs>
+                  <g>
+                    <use href="#tooth"/><use href="#tooth" transform="rotate(30 100 100)"/>
+                    <use href="#tooth" transform="rotate(60 100 100)"/><use href="#tooth" transform="rotate(90 100 100)"/>
+                    <use href="#tooth" transform="rotate(120 100 100)"/><use href="#tooth" transform="rotate(150 100 100)"/>
+                    <use href="#tooth" transform="rotate(180 100 100)"/><use href="#tooth" transform="rotate(210 100 100)"/>
+                    <use href="#tooth" transform="rotate(240 100 100)"/><use href="#tooth" transform="rotate(270 100 100)"/>
+                    <use href="#tooth" transform="rotate(300 100 100)"/><use href="#tooth" transform="rotate(330 100 100)"/>
+                    <circle cx="100" cy="100" r="72" fill="#7FA3B5" stroke="#2B3A42" stroke-width="3"/>
+                    <circle cx="100" cy="100" r="48" fill="#A9C6D4" stroke="#2B3A42" stroke-width="2"/>
+                    <circle cx="100" cy="100" r="16" fill="#F7C948" stroke="#2B3A42" stroke-width="2"/>
+                    <circle cx="100" cy="100" r="6" fill="#2B3A42"/>
+                    <circle cx="100" cy="58" r="7" fill="#E8F1F5" stroke="#2B3A42" stroke-width="1.5"/>
+                    <circle cx="100" cy="142" r="7" fill="#E8F1F5" stroke="#2B3A42" stroke-width="1.5"/>
+                    <circle cx="58" cy="100" r="7" fill="#E8F1F5" stroke="#2B3A42" stroke-width="1.5"/>
+                    <circle cx="142" cy="100" r="7" fill="#E8F1F5" stroke="#2B3A42" stroke-width="1.5"/>
+                  </g>
+                </svg>
+              </div>
+              <div class="small-gear">
+                <svg viewBox="0 0 120 120" width="140" height="140" xmlns="http://www.w3.org/2000/svg">
+                  <g>
+                    <g fill="#F2A65A" stroke="#2B3A42" stroke-width="2">
+                      <rect x="54" y="4" width="12" height="18" rx="3"/>
+                      <rect x="54" y="98" width="12" height="18" rx="3"/>
+                      <rect x="4" y="54" width="18" height="12" rx="3"/>
+                      <rect x="98" y="54" width="18" height="12" rx="3"/>
+                      <rect x="18" y="18" width="12" height="18" rx="3" transform="rotate(-45 24 27)"/>
+                      <rect x="90" y="84" width="12" height="18" rx="3" transform="rotate(-45 96 93)"/>
+                      <rect x="84" y="18" width="18" height="12" rx="3" transform="rotate(-45 93 24)"/>
+                      <rect x="18" y="90" width="18" height="12" rx="3" transform="rotate(-45 27 96)"/>
+                    </g>
+                    <circle cx="60" cy="60" r="40" fill="#F7C98A" stroke="#2B3A42" stroke-width="2.5"/>
+                    <circle cx="60" cy="60" r="14" fill="#F7C948" stroke="#2B3A42" stroke-width="2"/>
+                    <circle cx="60" cy="60" r="5" fill="#2B3A42"/>
+                  </g>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-block">
+          <h2>Today's 4-Hour Agenda</h2>
+          <p class="section-lead">Two gears in the first half, two gears in the second half. Every gear has a <strong>Blueprint</strong> (simple explanation) and a <strong>Test Drive</strong> (hands-on practice).</p>
+          <div class="agenda-grid">
+            <div class="agenda-card">
+              <div class="agenda-time">0:00 - 0:10</div>
+              <h3>Welcome</h3>
+              <p>Warm-up game, introductions, and ground rules.</p>
+            </div>
+            <div class="agenda-card gear-card" data-goto="m1">
+              <div class="agenda-time">0:10 - 1:10 <span class="pill pill-green">First Half</span></div>
+              <h3>Gear 1: How LLMs Work &amp; AI for Data</h3>
+              <p>Understand AI, write good prompts, use AI for Excel/data, and check the result.</p>
+              <span class="card-link">Open Gear 1 &rarr;</span>
+            </div>
+            <div class="agenda-card break-card">
+              <div class="agenda-time">1:10 - 1:20</div>
+              <h3>Pit Stop Break</h3>
+              <p>Tea, stretch, and relax.</p>
+            </div>
+            <div class="agenda-card gear-card" data-goto="m2">
+              <div class="agenda-time">1:20 - 2:00 <span class="pill pill-green">First Half</span></div>
+              <h3>Gear 2: Data Classification</h3>
+              <p>What data is safe to share, how to anonymise, and BHEL IT Policy reminders.</p>
+              <span class="card-link">Open Gear 2 &rarr;</span>
+            </div>
+            <div class="agenda-card gear-card" data-goto="m3">
+              <div class="agenda-time">2:00 - 2:50 <span class="pill pill-blue">Second Half</span></div>
+              <h3>Gear 3: Functional Use Cases</h3>
+              <p>Map your own process and build a simple AI use-case canvas.</p>
+              <span class="card-link">Open Gear 3 &rarr;</span>
+            </div>
+            <div class="agenda-card break-card">
+              <div class="agenda-time">2:50 - 3:00</div>
+              <h3>Pit Stop Break</h3>
+              <p>Tea, stretch, and relax.</p>
+            </div>
+            <div class="agenda-card gear-card" data-goto="m4">
+              <div class="agenda-time">3:00 - 3:45 <span class="pill pill-blue">Second Half</span></div>
+              <h3>Gear 4: Responsible AI &amp; Collaboration</h3>
+              <p>Human review, IP/copyright, and sharing good practices safely.</p>
+              <span class="card-link">Open Gear 4 &rarr;</span>
+            </div>
+            <div class="agenda-card">
+              <div class="agenda-time">3:45 - 4:00</div>
+              <h3>Closing</h3>
+              <p>Fun recap, one commitment, and group photo moment.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-block soft-bg">
+          <h2>How This Workshop Works</h2>
+          <div class="how-grid">
+            <div class="how-card">
+              <div class="how-icon">1</div>
+              <h3>Blueprint</h3>
+              <p>Simple explanation. One idea at a time. No heavy words.</p>
+            </div>
+            <div class="how-card">
+              <div class="how-icon">2</div>
+              <h3>Test Drive</h3>
+              <p>You try it yourself. Click, type, and practice with dummy data.</p>
+            </div>
+            <div class="how-card">
+              <div class="how-icon">3</div>
+              <h3>Service Check</h3>
+              <p>A small fun check. No marks. Mistakes are welcome.</p>
+            </div>
+            <div class="how-card">
+              <div class="how-icon">4</div>
+              <h3>Safe Practice</h3>
+              <p>Nothing will break. You can undo and try again.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- MODULE 0: WELCOME -->
+      <section class="page" id="page-m0">
+        <div class="module-header">
+          <p class="eyebrow">Module 0 &bull; 10 Minutes</p>
+          <h1>Welcome &amp; Warm-Up</h1>
+          <p class="module-lead">Let us start the engine slowly. This is a friendly session. Questions are welcome. Mistakes are welcome.</p>
+        </div>
+
+        <div class="slide-card">
+          <div class="slide-badge">Blueprint</div>
+          <h2>Today's Simple Promise</h2>
+          <ul class="big-list">
+            <li><span class="li-icon good">&#10003;</span> We will learn step by step. No rush.</li>
+            <li><span class="li-icon good">&#10003;</span> We will use <strong>dummy data only</strong>. No real BHEL data.</li>
+            <li><span class="li-icon good">&#10003;</span> You can work in pairs. Help each other.</li>
+            <li><span class="li-icon good">&#10003;</span> There are no wrong questions.</li>
+          </ul>
+        </div>
+
+        <div class="slide-card warmup-card">
+          <div class="slide-badge">Warm-Up Game</div>
+          <h2>"Engine Start" &mdash; Quick Show of Hands</h2>
+          <p class="big-text">The trainer asks these questions. Participants raise a hand. No pressure.</p>
+          <div class="question-cards">
+            <div class="q-card"><div class="q-num">1</div><p>Who has used WhatsApp on a phone?</p></div>
+            <div class="q-card"><div class="q-num">2</div><p>Who has heard the word "AI" or "ChatGPT"?</p></div>
+            <div class="q-card"><div class="q-num">3</div><p>Who has used Excel for any work?</p></div>
+            <div class="q-card"><div class="q-num">4</div><p>Who wants AI to save time in daily work?</p></div>
+          </div>
+          <div class="trainer-note">
+            <strong>Trainer note:</strong> Thank everyone. Say: "You already use technology. Today we will learn one more useful tool."
+          </div>
+        </div>
+
+        <div class="slide-card">
+          <div class="slide-badge">Ground Rule</div>
+          <h2>The Golden Safety Rule</h2>
+          <div class="rule-banner">
+            <div class="rule-icon">&#9888;</div>
+            <div>
+              <p class="rule-main">Before using any AI tool, ask:</p>
+              <p class="rule-big">"Is this data safe to share?"</p>
+              <p class="rule-sub">If you are not sure, <strong>do not share it</strong>. Use dummy data for practice.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-card reveal-card">
+          <div class="slide-badge">Why This Session</div>
+          <h2>Why AI Matters to Mechanical People</h2>
+          <p class="big-text">You do not need to become a computer expert. You only need to know <strong>where AI can help you</strong> and <strong>where it can harm you</strong>.</p>
+          <div class="why-grid">
+            <div class="why-card">
+              <div class="why-ico">&#9201;</div>
+              <h3>Save Time</h3>
+              <p>AI can turn rough notes into a clean draft in seconds. Less typing, more thinking.</p>
+            </div>
+            <div class="why-card">
+              <div class="why-ico">&#128202;</div>
+              <h3>See Patterns</h3>
+              <p>AI can summarise data and highlight what needs attention in a report.</p>
+            </div>
+            <div class="why-card">
+              <div class="why-ico">&#128295;</div>
+              <h3>New Skill</h3>
+              <p>Using AI well is now a useful workshop skill, like reading a drawing.</p>
+            </div>
+            <div class="why-card">
+              <div class="why-ico">&#128737;</div>
+              <h3>Stay Safe</h3>
+              <p>Knowing the safety rules protects you, your team, and the organisation.</p>
+            </div>
+          </div>
+          <div class="callout callout-info">
+            <strong>Our aim today:</strong> by the end, each person should be able to write one clear prompt, check an AI answer, and say when data is not safe to share.
+          </div>
+        </div>
+
+        <div class="slide-card reveal-card">
+          <div class="slide-badge">How To Use This App</div>
+          <h2>Your Session Map</h2>
+          <div class="howto-grid">
+            <div class="howto-item"><span class="howto-step">1</span><p>Use the <strong>left menu</strong> to jump between modules. The green/blue pills show first/second half.</p></div>
+            <div class="howto-item"><span class="howto-step">2</span><p>Each module has <strong>Blueprint</strong> (explanation), <strong>Test Drive</strong> (practice), and <strong>Service Check</strong> (fun check).</p></div>
+            <div class="howto-item"><span class="howto-step">3</span><p>Answers are hidden. Use <strong>Reveal / Check</strong> buttons only when you are ready.</p></div>
+            <div class="howto-item"><span class="howto-step">4</span><p>Use the <strong>A+ button</strong> at the top if you need bigger text. Use <strong>Print</strong> for paper handouts.</p></div>
+          </div>
+        </div>
+
+        <div class="nav-buttons">
+          <button class="btn btn-muted btn-large" data-goto="home">&larr; Back to Home</button>
+          <button class="btn btn-primary btn-large" data-goto="m1">Next: Gear 1 &rarr;</button>
+        </div>
+      </section>
+      <!-- MODULE 1 -->
+      <section class="page" id="page-m1">
+        <div class="module-header">
+          <p class="eyebrow">Gear 1 &bull; 60 Minutes &bull; First Half</p>
+          <h1>How LLMs Work &amp; AI for Data</h1>
+          <p class="module-lead">We will understand what an AI language model is, how to give it a good instruction (prompt), and how to use it safely for Excel, data, and reports.</p>
+          <div class="module-meta">
+            <span class="meta-chip">Blueprint: 20 min</span>
+            <span class="meta-chip">Test Drive: 30 min</span>
+            <span class="meta-chip">Service Check: 10 min</span>
+          </div>
+        </div>
+
+        <div class="subnav">
+          <button class="subnav-btn active" data-subtab="m1-blueprint">Blueprint</button>
+          <button class="subnav-btn" data-subtab="m1-practical">Test Drive (Practical)</button>
+          <button class="subnav-btn" data-subtab="m1-check">Service Check</button>
+        </div>
+
+        <div class="subtab active" id="m1-blueprint">
+          <div class="slide-card">
+            <div class="slide-badge">Blueprint 1</div>
+            <h2>What is an LLM? (Large Language Model)</h2>
+            <p class="big-text">Think of an LLM like a <strong>very fast apprentice</strong> who has read thousands of manuals, reports, and books.</p>
+            <div class="analogy-grid">
+              <div class="analogy-card">
+                <div class="analogy-icon">
+                  <svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true"><circle cx="32" cy="20" r="10" fill="#F2D4B8" stroke="#2B3A42" stroke-width="2"/><path d="M14 56c0-10 8-18 18-18s18 8 18 18" fill="#7FA3B5" stroke="#2B3A42" stroke-width="2"/><rect x="40" y="34" width="14" height="18" rx="2" fill="#F7C948" stroke="#2B3A42" stroke-width="2"/><line x1="43" y1="39" x2="51" y2="39" stroke="#2B3A42"/><line x1="43" y1="43" x2="51" y2="43" stroke="#2B3A42"/><line x1="43" y1="47" x2="48" y2="47" stroke="#2B3A42"/></svg>
+                </div>
+                <h3>Apprentice</h3>
+                <p>Has read a lot. Can write fast. Sounds confident.</p>
+              </div>
+              <div class="analogy-arrow">&rarr;</div>
+              <div class="analogy-card">
+                <div class="analogy-icon">
+                  <svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true"><rect x="10" y="12" width="44" height="32" rx="4" fill="#E8F1F5" stroke="#2B3A42" stroke-width="2"/><rect x="14" y="16" width="36" height="24" rx="2" fill="#2B5F7A"/><text x="20" y="33" font-size="14" fill="#7FD4A0" font-family="monospace">AI</text><rect x="26" y="44" width="12" height="6" fill="#7FA3B5" stroke="#2B3A42" stroke-width="1.5"/><rect x="20" y="50" width="24" height="4" rx="2" fill="#7FA3B5" stroke="#2B3A42" stroke-width="1.5"/></svg>
+                </div>
+                <h3>LLM (AI)</h3>
+                <p>Predicts the next best word. Gives a useful draft quickly.</p>
+              </div>
+              <div class="analogy-arrow">&rarr;</div>
+              <div class="analogy-card highlight-card">
+                <div class="analogy-icon">
+                  <svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true"><path d="M32 8l6 12 14 2-10 10 2 14-12-6-12 6 2-14-10-10 14-2z" fill="#F7C948" stroke="#2B3A42" stroke-width="2"/></svg>
+                </div>
+                <h3>You (The Engineer)</h3>
+                <p>You check the work. You decide. You are the final authority.</p>
+              </div>
+            </div>
+            <div class="callout callout-warn">
+              <strong>Important:</strong> The AI does not "know" like a human. It predicts the next likely word. So sometimes it can give a confident but wrong answer. That is why we must check.
+            </div>
+          </div>
+
+          <div class="slide-card">
+            <div class="slide-badge">Blueprint 2</div>
+            <h2>How to Give a Good Instruction (Prompt)</h2>
+            <p class="big-text">A good prompt is like a good job card. Clear instruction gives clear output.</p>
+            <div class="prompt-formula">
+              <div class="formula-step">
+                <div class="formula-letter">W</div>
+                <div class="formula-body"><h3>Who</h3><p>Tell the AI who it should act as.</p><div class="formula-example">"You are a quality engineer."</div></div>
+              </div>
+              <div class="formula-step">
+                <div class="formula-letter">W</div>
+                <div class="formula-body"><h3>Work</h3><p>Tell the AI exactly what to do.</p><div class="formula-example">"Summarise this rejection data. Tell me the highest month."</div></div>
+              </div>
+              <div class="formula-step">
+                <div class="formula-letter">F</div>
+                <div class="formula-body"><h3>Format</h3><p>Tell the AI how you want the answer.</p><div class="formula-example">"Give me a table and 3 bullet points."</div></div>
+              </div>
+              <div class="formula-step">
+                <div class="formula-letter">C</div>
+                <div class="formula-body"><h3>Check</h3><p>Tell the AI how to be safe.</p><div class="formula-example">"Do not add new numbers. If data is missing, ask me."</div></div>
+              </div>
+            </div>
+            <div class="memory-tip">
+              <strong>Easy to remember:</strong> <span class="memory-letters">W - W - F - C</span> = Who, Work, Format, Check.
+            </div>
+          </div>
+
+          <div class="slide-card">
+            <div class="slide-badge">Blueprint 3</div>
+            <h2>Cross-Check = Vernier Caliper Check</h2>
+            <p class="big-text">Never trust an AI answer blindly. Check it like you check a measurement.</p>
+            <div class="check-grid">
+              <div class="check-item"><div class="check-icon">&#128290;</div><h3>Check Numbers</h3><p>Do the totals match? Add them yourself.</p></div>
+              <div class="check-item"><div class="check-icon">&#128197;</div><h3>Check Names &amp; Dates</h3><p>Are month names, items, and dates correct?</p></div>
+              <div class="check-item"><div class="check-icon">&#128269;</div><h3>Check the Source</h3><p>Is the answer based on your data, or did AI guess?</p></div>
+              <div class="check-item"><div class="check-icon">&#9989;</div><h3>Check Usefulness</h3><p>Is it clear? Is it safe to use in your report?</p></div>
+            </div>
+          </div>
+
+          <div class="slide-card reveal-card">
+            <div class="slide-badge">Blueprint 4</div>
+            <h2>What AI Can Do Well &mdash; and What It Cannot</h2>
+            <div class="do-dont-grid">
+              <div class="do-card">
+                <h3>&#10003; Good At</h3>
+                <ul>
+                  <li><strong>Drafting:</strong> turn your bullet points into a clean paragraph.</li>
+                  <li><strong>Summarising:</strong> shorten a long note into key points.</li>
+                  <li><strong>Formatting:</strong> arrange data as a table or checklist.</li>
+                  <li><strong>Explaining:</strong> describe a concept in simple words.</li>
+                </ul>
+              </div>
+              <div class="dont-card">
+                <h3>&#10007; Not Good At</h3>
+                <ul>
+                  <li><strong>Exact truth:</strong> it can invent numbers or reasons.</li>
+                  <li><strong>Secret knowledge:</strong> it does not know your internal BHEL data unless you give it (and you should not give restricted data).</li>
+                  <li><strong>Final decisions:</strong> it cannot take responsibility for a report.</li>
+                  <li><strong>Machine reality:</strong> it has not seen your actual equipment or site.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="slide-card reveal-card">
+            <div class="slide-badge">Blueprint 5</div>
+            <h2>Tokens &mdash; How AI Reads Text</h2>
+            <p class="big-text">AI breaks text into small pieces called <strong>tokens</strong>. Think of tokens like small parts in a box of bolts. AI looks at the parts and predicts which part should come next.</p>
+            <div class="token-demo">
+              <span class="token">The</span><span class="token">pump</span><span class="token">was</span><span class="token">rejected</span><span class="token token-next">because</span><span class="token token-q">?</span>
+            </div>
+            <p class="big-text">Because it predicts the next word, a good prompt gives it <strong>strong clues</strong>. Bad clues = weak answer. This is why we use the W-W-F-C pattern.</p>
+          </div>
+
+          <div class="slide-card reveal-card">
+            <div class="slide-badge">Blueprint 6 &bull; 60-Minute Run Sheet</div>
+            <h2>How This 1 Hour Is Spent</h2>
+            <p class="big-text">The trainer can follow this timing. It is normal to spend more time on the practical if participants need it.</p>
+            <div class="table-wrap">
+              <table class="data-table run-table">
+                <thead><tr><th>Time</th><th>What</th><th>Trainer Action</th></tr></thead>
+                <tbody>
+                  <tr><td>0-4 min</td><td>Open the module + promises</td><td>Ask: "Have you ever used a search engine or WhatsApp?" Show that AI is another tool.</td></tr>
+                  <tr><td>4-10 min</td><td>Apprentice story</td><td>Tell the apprentice story. Ask: "Would you sign an apprentice's report without checking?"</td></tr>
+                  <tr><td>10-18 min</td><td>How LLM works + tokens</td><td>Show the token line. Say "the next word is a prediction, not knowledge."</td></tr>
+                  <tr><td>18-26 min</td><td>Training, context, temperature</td><td>Use logbook, workbench, and dial analogies. Keep it simple.</td></tr>
+                  <tr><td>26-36 min</td><td>Prompt patterns library</td><td>Read 4 of the 8 patterns aloud. Ask participants for one example each.</td></tr>
+                  <tr><td>36-40 min</td><td>Break / stretch</td><td>Short pause. Remind: "No real BHEL data."</td></tr>
+                  <tr><td>40-55 min</td><td>Test Drive (prompt builder + dummy Excel)</td><td>Pairs work. Trainer walks around and asks about checks.</td></tr>
+                  <tr><td>55-60 min</td><td>Find the mistakes + Service Check</td><td>Reveal weak-answer mistakes. Do 4 quiz questions together.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="slide-card reveal-card">
+            <div class="slide-badge">Blueprint 7</div>
+            <h2>How an LLM Is Trained &mdash; The Logbook Story</h2>
+            <p class="big-text">Think of training like teaching a new engineer using old logbooks, then putting them under a senior engineer for practice.</p>
+            <div class="stage-grid">
+              <div class="stage-card"><span class="stage-num">1</span><h3>Read Many Texts</h3><p>The model reads huge amounts of public text: books, manuals, articles, code, reports.</p></div>
+              <div class="stage-card"><span class="stage-num">2</span><h3>Find Patterns</h3><p>It learns which words usually follow other words. Like learning the rhythm of standard reports.</p></div>
+              <div class="stage-card"><span class="stage-num">3</span><h3>Practice With Feedback</h3><p>Human reviewers rate answers. The model learns which answers are more helpful and safe.</p></div>
+              <div class="stage-card"><span class="stage-num">4</span><h3>Keep Improving</h3><p>New versions are trained and updated. But it still does not know your internal BHEL data.</p></div>
+            </div>
+            <div class="callout callout-info"><strong>Key idea:</strong> It learnt from public material. It did <strong>not</strong> read your BHEL drawing, your order file, or your internal register.</div>
+          </div>
+
+          <div class="slide-card reveal-card">
+            <div class="slide-badge">Blueprint 8</div>
+            <h2>Context Window &mdash; The Workbench Size</h2>
+            <p class="big-text">The "context" is everything the AI can see during one conversation. Think of it like a workbench: only so many files fit on it.</p>
+            <div class="do-dont-grid">
+              <div class="do-card">
+                <h3>&#10003; Fits on the Workbench</h3>
+                <ul>
+                  <li>A short, focused prompt.</li>
+                  <li>A small table of dummy data.</li>
+                  <li>5-10 bullet points to summarise.</li>
+                  <li>One clear task at a time.</li>
+                </ul>
+              </div>
+              <div class="dont-card">
+                <h3>&#10007; Too Much for the Workbench</h3>
+                <ul>
+                  <li>A 200-page manual pasted at once.</li>
+                  <li>Many topics mixed in one prompt.</li>
+                  <li>A very long chat with old instructions.</li>
+                  <li>It may "forget" earlier details.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="callout callout-warn"><strong>Practical tip:</strong> For long material, split it into parts. Ask for a summary of each part, then combine the summaries.</div>
+          </div>
+
+          <div class="slide-card reveal-card">
+            <div class="slide-badge">Blueprint 9</div>
+            <h2>Temperature &mdash; The Creativity Dial</h2>
+            <p class="big-text">Many AI tools have a setting called "temperature". Think of it like a dial on a machine.</p>
+            <div class="dial-demo">
+              <div class="dial-item"><span class="dial-value">Low / 0</span><h3>Strict &amp; Predictable</h3><p>Best for report writing, totals, and factual summaries. Less invention.</p></div>
+              <div class="dial-item dial-mid"><span class="dial-value">Medium / 1</span><h3>Balanced</h3><p>Good for general drafting and brainstorming. Still needs checking.</p></div>
+              <div class="dial-item"><span class="dial-value">High / 2</span><h3>Creative</h3><p>Good for ideas and slogans. Risky for numbers and official reports.</p></div>
+            </div>
+            <div class="callout callout-info"><strong>For BHEL office work:</strong> keep the dial low when accuracy matters. Creativity is not needed in a rejection report.</div>
+          </div>
+
+          <div class="slide-card reveal-card">
+            <div class="slide-badge">Blueprint 10</div>
+            <h2>Prompt Patterns Library &mdash; 8 Easy Patterns</h2>
+            <p class="big-text">You do not need to remember all. Keep this page. Use the pattern that fits the job.</p>
+            <div class="table-wrap">
+              <table class="data-table pattern-table">
+                <thead><tr><th>Pattern</th><th>When To Use</th><th>Example Line</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>1. Role</strong></td><td>When you want expert-style output.</td><td>"You are a senior quality engineer."</td></tr>
+                  <tr><td><strong>2. Task + Format</strong></td><td>When you want a specific output.</td><td>"Give me a table with 3 columns and 5 bullets."</td></tr>
+                  <tr><td><strong>3. Give an Example</strong></td><td>When the style must match a sample.</td><td>"Write in this style: [paste a dummy sample]."</td></tr>
+                  <tr><td><strong>4. Constraint</strong></td><td>When accuracy is important.</td><td>"Do not add new numbers. Use only my data."</td></tr>
+                  <tr><td><strong>5. Split the Work</strong></td><td>When the task is large.</td><td>"First list the issues. Then summarise them."</td></tr>
+                  <tr><td><strong>6. Ask Back</strong></td><td>When information is incomplete.</td><td>"If anything is missing, ask me before answering."</td></tr>
+                  <tr><td><strong>7. Check My Draft</strong></td><td>When you already wrote something.</td><td>"Check this draft for wrong totals and unclear words."</td></tr>
+                  <tr><td><strong>8. Compare</strong></td><td>When choosing between options.</td><td>"Compare these 3 dummy options in a table."</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="slide-card reveal-card">
+            <div class="slide-badge">Blueprint 11</div>
+            <h2>AI + Excel/Data &mdash; A 6-Step Workflow</h2>
+            <div class="workflow-grid">
+              <div class="workflow-item"><span>1</span><div><h3>Collect</h3><p>Gather the raw data in a sheet. Check that it is safe/dummy.</p></div></div>
+              <div class="workflow-item"><span>2</span><div><h3>Clean</h3><p>Fix empty cells, wrong date formats, and duplicate rows.</p></div></div>
+              <div class="workflow-item"><span>3</span><div><h3>Calculate</h3><p>Use SUM, AVERAGE, MAX, MIN, and percentage columns in Excel.</p></div></div>
+              <div class="workflow-item"><span>4</span><div><h3>Ask AI</h3><p>Give a small, safe extract with a clear W-W-F-C prompt.</p></div></div>
+              <div class="workflow-item"><span>5</span><div><h3>Verify</h3><p>Recheck totals, names, months, and reasons against the sheet.</p></div></div>
+              <div class="workflow-item"><span>6</span><div><h3>Write the Report</h3><p>Use the AI draft as a starting point. Add your own judgement and sign off.</p></div></div>
+            </div>
+            <div class="callout callout-info"><strong>Golden habit:</strong> AI can help <em>write</em> the report, but only you can <em>approve</em> the report.</div>
+          </div>
+
+          <div class="slide-card reveal-card">
+            <div class="slide-badge">Blueprint 12</div>
+            <h2>Report Preparation &mdash; Before and After</h2>
+            <div class="anon-compare">
+              <div class="anon-box bad-anon">
+                <h3 class="bad-label">Rough Note (Human, Messy)</h3>
+                <p>"pump rejection march high check reason pending also total something junior said all ok need report fast"</p>
+              </div>
+              <div class="anon-arrow">&rarr;</div>
+              <div class="anon-box good-anon">
+                <h3 class="good-label">Clean Draft (AI Helped, Human Checked)</h3>
+                <p>"In March, P-100 recorded the highest rejection (15 of 130 produced). The overall rejection was 54 of 855 (6.3%). The cause is not recorded in the data and needs review. Recommended action: check the P-100 process in March."</p>
+              </div>
+            </div>
+            <p class="small-note" style="margin-top:12px;">Notice: the clean draft does <strong>not</strong> invent a cause. It says the cause is missing. That is responsible AI use.</p>
+          </div>
+
+          <div class="slide-card reveal-card">
+            <div class="slide-badge">Blueprint 13</div>
+            <h2>Cross-Check Toolkit &mdash; 7 Checks</h2>
+            <div class="seven-check">
+              <div class="seven-item"><span class="seven-num">1</span><strong>Numbers</strong><p>Add the totals yourself. Do not trust the first answer.</p></div>
+              <div class="seven-item"><span class="seven-num">2</span><strong>Units</strong><p>Pieces, %, kg, hours — are they correct?</p></div>
+              <div class="seven-item"><span class="seven-num">3</span><strong>Names &amp; IDs</strong><p>Model names, months, and item codes match the source.</p></div>
+              <div class="seven-item"><span class="seven-num">4</span><strong>Dates</strong><p>Right month, right shift, right reporting period.</p></div>
+              <div class="seven-item"><span class="seven-num">5</span><strong>Reasons</strong><p>Did AI invent a cause that the data does not show?</p></div>
+              <div class="seven-item"><span class="seven-num">6</span><strong>Tone</strong><p>Is it suitable for a BHEL report? Not too casual or too dramatic.</p></div>
+              <div class="seven-item"><span class="seven-num">7</span><strong>Safety</strong><p>Only dummy/anonymised data was used.</p></div>
+            </div>
+            <div class="trainer-note"><strong>Trainer line:</strong> "If you remember only one thing from Gear 1, remember this: AI writes the draft, you verify and sign."</div>
+          </div>
+
+          <div class="slide-card reveal-card">
+            <div class="slide-badge">Blueprint 14</div>
+            <h2>Common Mistakes &amp; Easy Fixes</h2>
+            <div class="table-wrap">
+              <table class="data-table pattern-table">
+                <thead><tr><th>Mistake</th><th>Why It Happens</th><th>Easy Fix</th></tr></thead>
+                <tbody>
+                  <tr><td>"Analyse this data."</td><td>No role, no format, no safety limit.</td><td>Use W-W-F-C.</td></tr>
+                  <tr><td>AI gives a wrong total.</td><td>It guessed instead of calculating.</td><td>Recalculate in Excel yourself.</td></tr>
+                  <tr><td>AI invents a reason.</td><td>Data had no cause column.</td><td>Tell it: "Do not add reasons not in my data."</td></tr>
+                  <tr><td>Answer is too long.</td><td>No length instruction.</td><td>Say: "Maximum 5 bullet points."</td></tr>
+                  <tr><td>Answer is too casual.</td><td>No audience mentioned.</td><td>Say: "Write for a departmental review meeting."</td></tr>
+                  <tr><td>Mixing many tasks.</td><td>One prompt, too many jobs.</td><td>Split into separate prompts.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="slide-card reveal-card">
+            <div class="slide-badge">Blueprint 15 &bull; Trainer Talk-Track</div>
+            <h2>What To Say During the Explanation</h2>
+            <div class="talk-grid">
+              <div class="talk-item"><h3>Opening line</h3><p>"Think of AI as a fast apprentice. It can write quickly, but a senior engineer must check the work."</p></div>
+              <div class="talk-item"><h3>On prediction</h3><p>"It does not know the answer. It guesses the next useful word. That is why it can be confidently wrong."</p></div>
+              <div class="talk-item"><h3>On prompts</h3><p>"A prompt is a job card. A good job card gives role, work, format, and a safety check."</p></div>
+              <div class="talk-item"><h3>On trust</h3><p>"Would you accept a measurement without checking the instrument? Same rule here."</p></div>
+              <div class="talk-item"><h3>Before practical</h3><p>"Now you will try it. Use only the dummy data in the app. Nothing will break."</p></div>
+              <div class="talk-item"><h3>After practical</h3><p>"What mistake did you catch? Share it. Catching mistakes is the real skill."</p></div>
+            </div>
+          </div>
+
+          <div class="slide-card reveal-card">
+            <div class="slide-badge">Blueprint 16 &bull; Discussion</div>
+            <h2>Questions To Ask The Room</h2>
+            <div class="discussion-grid">
+              <div class="discuss-item"><span class="q-badge">Q1</span><p>"Where in your daily work do you write the same kind of report again and again?"</p></div>
+              <div class="discuss-item"><span class="q-badge">Q2</span><p>"What would you check first if AI gave you a rejection summary?"</p></div>
+              <div class="discuss-item"><span class="q-badge">Q3</span><p>"Why should we not paste a real drawing into a public AI tool?"</p></div>
+              <div class="discuss-item"><span class="q-badge">Q4</span><p>"If AI saves you 10 minutes a day, what will you do with that time?"</p></div>
+            </div>
+          </div>
+
+          <div class="nav-buttons">
+            <button class="btn btn-muted btn-large" data-goto="m0">&larr; Back</button>
+            <button class="btn btn-primary btn-large" data-subtab-jump="m1-practical">Go to Test Drive &rarr;</button>
+          </div>
+        </div>
+        <div class="subtab" id="m1-practical">
+          <div class="slide-card">
+            <div class="slide-badge">Test Drive 1A</div>
+            <h2>Prompt Builder &mdash; Weak Prompt vs Strong Prompt</h2>
+            <p class="big-text">Fill the boxes below. Then click <strong>Build My Prompt</strong>. You will see the difference a good prompt makes.</p>
+            <div class="prompt-builder">
+              <div class="pb-grid">
+                <label class="pb-field"><span class="pb-label">W &mdash; Who should the AI act as?</span>
+                  <input type="text" id="pbWho" value="You are a senior quality engineer." /></label>
+                <label class="pb-field"><span class="pb-label">W &mdash; What work should it do?</span>
+                  <input type="text" id="pbWork" value="Look at this pump rejection data and tell me the month with highest rejection." /></label>
+                <label class="pb-field"><span class="pb-label">F &mdash; What format do you want?</span>
+                  <input type="text" id="pbFormat" value="Give me a small table and 3 bullet points for a report." /></label>
+                <label class="pb-field"><span class="pb-label">C &mdash; What safety check should it follow?</span>
+                  <input type="text" id="pbCheck" value="Do not add new numbers. If something is missing, say so clearly." /></label>
+              </div>
+              <div class="pb-actions">
+                <button class="btn btn-primary" id="btnBuildPrompt">Build My Prompt</button>
+                <button class="btn btn-muted" id="btnPromptExample">Load Example</button>
+              </div>
+              <div class="pb-output-wrap">
+                <div class="pb-output-col">
+                  <h3 class="bad-label">Weak Prompt</h3>
+                  <div class="prompt-box weak" id="weakPromptBox">Analyse this data.</div>
+                  <p class="small-note">Too short. No role. No format. No safety check.</p>
+                </div>
+                <div class="pb-output-col">
+                  <h3 class="good-label">Strong Prompt (Your Prompt)</h3>
+                  <div class="prompt-box strong" id="strongPromptBox">Your prompt will appear here.</div>
+                  <p class="small-note">Clear job card = clear answer.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="slide-card">
+            <div class="slide-badge">Test Drive 1B</div>
+            <h2>Dummy Excel Practice &mdash; Pump Rejection Data</h2>
+            <p class="big-text">This is <strong>dummy data</strong> (not real). You can edit the numbers and see totals change. Then compare the weak and strong AI answers.</p>
+            <div class="table-wrap">
+              <table class="data-table" id="dataTable">
+                <thead>
+                  <tr><th>Month</th><th>Pump Model</th><th>Produced</th><th>Rejected</th><th>Rejection %</th></tr>
+                </thead>
+                <tbody id="dataTableBody">
+                  <tr><td>January</td><td>P-100</td><td><input class="cell-input" data-col="produced" value="120"></td><td><input class="cell-input" data-col="rejected" value="6"></td><td class="pct-cell">5.0%</td></tr>
+                  <tr><td>February</td><td>P-100</td><td><input class="cell-input" data-col="produced" value="140"></td><td><input class="cell-input" data-col="rejected" value="9"></td><td class="pct-cell">6.4%</td></tr>
+                  <tr><td>March</td><td>P-100</td><td><input class="cell-input" data-col="produced" value="130"></td><td><input class="cell-input" data-col="rejected" value="15"></td><td class="pct-cell">11.5%</td></tr>
+                  <tr><td>April</td><td>P-200</td><td><input class="cell-input" data-col="produced" value="150"></td><td><input class="cell-input" data-col="rejected" value="7"></td><td class="pct-cell">4.7%</td></tr>
+                  <tr><td>May</td><td>P-200</td><td><input class="cell-input" data-col="produced" value="160"></td><td><input class="cell-input" data-col="rejected" value="12"></td><td class="pct-cell">7.5%</td></tr>
+                  <tr><td>June</td><td>P-200</td><td><input class="cell-input" data-col="produced" value="155"></td><td><input class="cell-input" data-col="rejected" value="5"></td><td class="pct-cell">3.2%</td></tr>
+                </tbody>
+                <tfoot>
+                  <tr class="total-row"><td colspan="2">TOTAL</td><td id="totalProduced">855</td><td id="totalRejected">54</td><td id="totalPct">6.3%</td></tr>
+                </tfoot>
+              </table>
+            </div>
+            <div class="table-actions">
+              <button class="btn btn-primary" id="btnRecalc">Recalculate Totals</button>
+              <button class="btn btn-muted" id="btnResetTable">Reset Data</button>
+              <span class="small-note" id="tableNote">Tip: Change a number and click Recalculate.</span>
+            </div>
+
+            <div class="sim-grid">
+              <div class="sim-col">
+                <h3 class="bad-label">AI Answer to Weak Prompt</h3>
+                <div class="ai-response weak-response" id="weakResponse">
+                  <p><em>Click "Show AI Answers" to see the response.</em></p>
+                </div>
+              </div>
+              <div class="sim-col">
+                <h3 class="good-label">AI Answer to Strong Prompt</h3>
+                <div class="ai-response good-response" id="strongResponse">
+                  <p><em>Click "Show AI Answers" to see the response.</em></p>
+                </div>
+              </div>
+            </div>
+            <div class="pb-actions">
+              <button class="btn btn-primary" id="btnShowAI">Show AI Answers</button>
+              <button class="btn btn-accent" id="btnShowMistakes">Reveal the Mistakes in Weak Answer</button>
+            </div>
+            <div class="mistake-box" id="mistakeBox" style="display:none;">
+              <h3>Mistakes Found (Inspector's View)</h3>
+              <ul class="big-list">
+                <li><span class="li-icon bad">&#10007;</span> <strong>Wrong month:</strong> The weak answer says "April" had the highest rejection. Actually, <strong>March</strong> has the highest rejection (15).</li>
+                <li><span class="li-icon bad">&#10007;</span> <strong>Wrong total:</strong> The weak answer says "Total rejected is 60". The real total is <strong>54</strong>.</li>
+                <li><span class="li-icon bad">&#10007;</span> <strong>Guessed reason:</strong> It says "machine overheating" &mdash; but our data never says that. AI guessed.</li>
+                <li><span class="li-icon good">&#10003;</span> <strong>Lesson:</strong> Always check numbers, names, and reasons. AI can sound confident and still be wrong.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="slide-card reveal-card">
+            <div class="slide-badge">Test Drive 1C</div>
+            <h2>Step-by-Step Excel Tasks (Simple &amp; Useful)</h2>
+            <p class="big-text">Do these tasks slowly. If you get stuck, ask your partner. No marks.</p>
+            <div class="task-list">
+              <div class="task-item"><span class="task-num">1</span><div><h3>Add the totals</h3><p>Change one "Rejected" number in the table above, then click <strong>Recalculate Totals</strong>. Watch the total change automatically.</p></div></div>
+              <div class="task-item"><span class="task-num">2</span><div><h3>Find the highest month</h3><p>Look at the "Rejected" column. Which month has the biggest number? Check if the strong AI answer agrees with you.</p></div></div>
+              <div class="task-item"><span class="task-num">3</span><div><h3>Find the lowest month</h3><p>Which month has the smallest rejection? This helps you see improvement.</p></div></div>
+              <div class="task-item"><span class="task-num">4</span><div><h3>Write a 4-line report</h3><p>Use the strong AI answer as a draft. Then <strong>edit it in your own words</strong>. Never send an AI draft without reading it.</p></div></div>
+            </div>
+            <div class="trainer-note"><strong>Trainer note:</strong> Walk around and ask: "Did you check the total yourself?" This habit is the most important takeaway of Gear 1.</div>
+          </div>
+
+          <div class="nav-buttons">
+            <button class="btn btn-muted btn-large" data-subtab-jump="m1-blueprint">&larr; Back to Blueprint</button>
+            <button class="btn btn-primary btn-large" data-subtab-jump="m1-check">Go to Service Check &rarr;</button>
+          </div>
+        </div>
+        <div class="subtab" id="m1-check">
+          <div class="slide-card">
+            <div class="slide-badge">Service Check</div>
+            <h2>Inspector's Round &mdash; Spot the Problem</h2>
+            <p class="big-text">Read the situation. Choose the best answer. Then click <strong>Check Answer</strong>.</p>
+
+            <div class="quiz-block" id="quiz1">
+              <p class="quiz-q"><span class="q-badge">Q1</span> The AI says: "Total rejection is 60 pieces." What should you do first?</p>
+              <div class="quiz-options">
+                <label class="quiz-option"><input type="radio" name="q1" value="a"> Copy it into the report quickly.</label>
+                <label class="quiz-option"><input type="radio" name="q1" value="b"> Check the total yourself from the data.</label>
+                <label class="quiz-option"><input type="radio" name="q1" value="c"> Ask AI to make it more beautiful.</label>
+              </div>
+              <button class="btn btn-primary btn-small quiz-check" data-quiz="q1" data-answer="b" data-explain="Correct. Always check numbers yourself. The real total in our dummy data is 54, not 60.">Check Answer</button>
+              <div class="quiz-feedback" id="q1-feedback"></div>
+            </div>
+
+            <div class="quiz-block" id="quiz2">
+              <p class="quiz-q"><span class="q-badge">Q2</span> Which prompt is better?</p>
+              <div class="quiz-options">
+                <label class="quiz-option"><input type="radio" name="q2" value="a"> "Analyse this."</label>
+                <label class="quiz-option"><input type="radio" name="q2" value="b"> "You are a quality engineer. Summarise this dummy data in 3 bullet points. Do not add new numbers."</label>
+              </div>
+              <button class="btn btn-primary btn-small quiz-check" data-quiz="q2" data-answer="b" data-explain="Correct. The second prompt has Who, Work, Format, and a safety Check. Clear job card = clear result.">Check Answer</button>
+              <div class="quiz-feedback" id="q2-feedback"></div>
+            </div>
+
+            <div class="quiz-block" id="quiz3">
+              <p class="quiz-q"><span class="q-badge">Q3</span> AI gives a reason: "Rejection increased because of machine overheating." But your data has no temperature column. What is this?</p>
+              <div class="quiz-options">
+                <label class="quiz-option"><input type="radio" name="q3" value="a"> A smart guess we should trust.</label>
+                <label class="quiz-option"><input type="radio" name="q3" value="b"> A guess / possible hallucination. We must verify.</label>
+                <label class="quiz-option"><input type="radio" name="q3" value="c"> Proof that AI knows everything.</label>
+              </div>
+              <button class="btn btn-primary btn-small quiz-check" data-quiz="q3" data-answer="b" data-explain="Correct. AI may guess when data is missing. If the data does not show the cause, do not accept the guess as fact.">Check Answer</button>
+              <div class="quiz-feedback" id="q3-feedback"></div>
+            </div>
+
+            <div class="quiz-block">
+              <p class="quiz-q"><span class="q-badge">Q4</span> You want a short report for your supervisor. What is the correct order?</p>
+              <div class="quiz-options">
+                <label class="quiz-option"><input type="radio" name="q4" value="a"> Give AI data &rarr; use first answer as final &rarr; send quickly.</label>
+                <label class="quiz-option"><input type="radio" name="q4" value="b"> Give AI a clear prompt &rarr; read the answer &rarr; check numbers/facts &rarr; edit &rarr; then send.</label>
+              </div>
+              <button class="btn btn-primary btn-small quiz-check" data-quiz="q4" data-answer="b" data-explain="Correct. Clear prompt first, then human review, then send. AI is the draft writer; you are the final reviewer.">Check Answer</button>
+              <div class="quiz-feedback" id="q4-feedback"></div>
+            </div>
+
+            <div class="score-box" id="scoreBox1">
+              <button class="btn btn-accent" id="btnScore1">Show My Score</button>
+              <span class="score-text" id="scoreText1"></span>
+            </div>
+          </div>
+
+          <div class="slide-card takeaway-card">
+            <div class="slide-badge">Gear 1 Takeaway</div>
+            <h2>Remember This</h2>
+            <div class="takeaway-line"><span class="memory-letters">W - W - F - C</span> &nbsp; Who &bull; Work &bull; Format &bull; Check</div>
+            <p class="big-text">AI gives a draft. <strong>You</strong> give the final approval.</p>
+          </div>
+
+          <div class="nav-buttons">
+            <button class="btn btn-muted btn-large" data-subtab-jump="m1-practical">&larr; Back to Practical</button>
+            <button class="btn btn-primary btn-large" data-goto="m2">Next: Gear 2 &rarr;</button>
+          </div>
+        </div>
+      </section>
+      <!-- MODULE 2 -->
+      <section class="page" id="page-m2">
+        <div class="module-header">
+          <p class="eyebrow">Gear 2 &bull; 40 Minutes &bull; First Half</p>
+          <h1>Data Classification</h1>
+          <p class="module-lead">Before using AI, we must know: is this data safe to share? We will learn to classify data and remove sensitive details.</p>
+          <div class="module-meta">
+            <span class="meta-chip">Blueprint: 15 min</span>
+            <span class="meta-chip">Test Drive: 20 min</span>
+            <span class="meta-chip">Service Check: 5 min</span>
+          </div>
+        </div>
+
+        <div class="subnav">
+          <button class="subnav-btn active" data-subtab="m2-blueprint">Blueprint</button>
+          <button class="subnav-btn" data-subtab="m2-practical">Test Drive (Practical)</button>
+          <button class="subnav-btn" data-subtab="m2-check">Service Check</button>
+        </div>
+
+        <div class="subtab active" id="m2-blueprint">
+          <div class="slide-card">
+            <div class="slide-badge">Blueprint 1</div>
+            <h2>Think Like a Material Store</h2>
+            <p class="big-text">In a workshop, some items are kept in open racks, some in the store room, and some in a locked almirah. Data is the same.</p>
+            <div class="classify-grid">
+              <div class="classify-card green-card">
+                <div class="classify-header"><span class="classify-dot green"></span><h3>GREEN &mdash; Public / Safe</h3></div>
+                <p>Information that is already public or clearly safe to share.</p>
+                <ul>
+                  <li>Public product brochure</li>
+                  <li>Published annual report</li>
+                  <li>General training material</li>
+                </ul>
+                <div class="classify-action">Can be used as example, but still be careful.</div>
+              </div>
+              <div class="classify-card yellow-card">
+                <div class="classify-header"><span class="classify-dot yellow"></span><h3>YELLOW &mdash; Internal</h3></div>
+                <p>For BHEL use inside the company. Not for outside sharing.</p>
+                <ul>
+                  <li>Internal meeting notes</li>
+                  <li>Internal process checklist</li>
+                  <li>Department work plan</li>
+                </ul>
+                <div class="classify-action">Do not put in outside AI tools. Use approved internal tools only.</div>
+              </div>
+              <div class="classify-card red-card">
+                <div class="classify-header"><span class="classify-dot red"></span><h3>RED &mdash; Confidential / Restricted</h3></div>
+                <p>Sensitive data. Must be protected.</p>
+                <ul>
+                  <li>Customer details, prices, tenders</li>
+                  <li>Drawings, designs, passwords</li>
+                  <li>Salary, personal, vendor data</li>
+                </ul>
+                <div class="classify-action">Never upload to outside AI tools.</div>
+              </div>
+            </div>
+            <div class="callout callout-info">
+              <strong>Easy rule:</strong> When in doubt, treat it as <strong>RED</strong> and ask your supervisor or IT team.
+            </div>
+          </div>
+
+          <div class="slide-card">
+            <div class="slide-badge">Blueprint 2</div>
+            <h2>Anonymise = Remove the Nameplate</h2>
+            <p class="big-text">Before sharing an example, remove details that can identify a person, customer, project, or price.</p>
+            <div class="anon-compare">
+              <div class="anon-box bad-anon">
+                <h3 class="bad-label">Not Safe (Before)</h3>
+                <p>"Mr. R. Kumar (Emp ID 20451) reported that Order #BH-7781 for Customer XYZ Ltd, price Rs. 18,50,000, has a delay in Gate 3."</p>
+              </div>
+              <div class="anon-arrow">&rarr;</div>
+              <div class="anon-box good-anon">
+                <h3 class="good-label">Safer (After Anonymising)</h3>
+                <p>"An employee reported that <strong>[Order ID removed]</strong> for <strong>[Customer removed]</strong>, price <strong>[removed]</strong>, has a delay in Gate 3."</p>
+              </div>
+            </div>
+            <div class="check-grid" style="margin-top:18px;">
+              <div class="check-item"><div class="check-icon">&#128100;</div><h3>Remove Names</h3><p>Person, customer, vendor names.</p></div>
+              <div class="check-item"><div class="check-icon">&#127380;</div><h3>Remove IDs</h3><p>Employee ID, order no., drawing no.</p></div>
+              <div class="check-item"><div class="check-icon">&#128176;</div><h3>Remove Prices</h3><p>Rates, contract value, salary.</p></div>
+              <div class="check-item"><div class="check-icon">&#128274;</div><h3>Remove Secrets</h3><p>Passwords, designs, restricted data.</p></div>
+            </div>
+          </div>
+
+          <div class="slide-card policy-card">
+            <div class="slide-badge">BHEL IT Policy (Placeholder)</div>
+            <h2>Relevant Provisions of BHEL IT Policy</h2>
+            <div class="callout callout-warn">
+              <strong>Important note for trainer:</strong> This box is an <strong>editable placeholder</strong>. A public BHEL IT Policy / data classification document was not found on bhel.com during planning. Please paste the official BHEL intranet policy text or categories here before the session. Do not present the draft below as official BHEL wording.
+            </div>
+            <div class="policy-edit-wrap">
+              <label class="pb-label" for="policyText">Official BHEL Policy Notes (edit this before training):</label>
+              <textarea id="policyText" class="policy-textarea" rows="10">[PASTE OFFICIAL BHEL IT POLICY EXTRACT HERE]
+
+Draft teaching points (confirm with your IT/Security team):
+1. Follow BHEL's official information classification and handling rules.
+2. Do not upload confidential, restricted, customer, pricing, drawing, or personal data to outside AI tools.
+3. Use only BHEL-approved IT systems and AI tools for official work.
+4. Anonymise/remove sensitive details before using any example.
+5. When in doubt, do not share the data. Check with your supervisor / IT / Security team.
+6. Protect passwords, access credentials, and official documents at all times.</textarea>
+              <div class="pb-actions">
+                <button class="btn btn-primary" id="btnSavePolicy">Save Policy Notes (in this browser)</button>
+                <button class="btn btn-muted" id="btnResetPolicy">Reset to Draft</button>
+                <span class="small-note" id="policySaveNote"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="slide-card reveal-card">
+            <div class="slide-badge">Blueprint 3</div>
+            <h2>Everyday Data Traps</h2>
+            <p class="big-text">These are common mistakes. All the examples below are <strong>dummy</strong> &mdash; made for training only.</p>
+            <div class="trap-grid">
+              <div class="trap-card">
+                <h3>Trap 1: The Helpful Screenshot</h3>
+                <p>You take a photo of a register to ask AI to format it. But the photo also shows a customer name, an order number, and a rate. <strong>Fix:</strong> crop or blank those details first.</p>
+              </div>
+              <div class="trap-card">
+                <h3>Trap 2: The Quick Copy-Paste</h3>
+                <p>You paste a full email thread into a public AI tool. It has names, phone numbers, and a price. <strong>Fix:</strong> rewrite the question using only generic words.</p>
+              </div>
+              <div class="trap-card">
+                <h3>Trap 3: The "Only a Small Detail" Mistake</h3>
+                <p>You remove the name but leave the employee ID and project code. Together those can still identify the person/project. <strong>Fix:</strong> remove all identifiers.</p>
+              </div>
+              <div class="trap-card">
+                <h3>Trap 4: The Old Report</h3>
+                <p>You upload a real report "just to summarise it". It contains confidential figures. <strong>Fix:</strong> make a dummy version with invented numbers for practice.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="slide-card reveal-card">
+            <div class="slide-badge">Blueprint 4</div>
+            <h2>Before You Paste &mdash; 5 Second Check</h2>
+            <div class="five-check">
+              <div class="five-item"><span>1</span> Is there any <strong>name</strong> of a person or customer?</div>
+              <div class="five-item"><span>2</span> Is there any <strong>ID, order no., or drawing no.</strong>?</div>
+              <div class="five-item"><span>3</span> Is there any <strong>price, rate, or salary</strong>?</div>
+              <div class="five-item"><span>4</span> Is there a <strong>password, token, or login detail</strong>?</div>
+              <div class="five-item"><span>5</span> Am I using a <strong>BHEL-approved tool</strong>?</div>
+            </div>
+            <div class="callout callout-warn"><strong>If the answer to any of the first 4 is "yes", stop and anonymise. If the answer to 5 is "no", stop and ask your IT team.</strong></div>
+          </div>
+
+          <div class="nav-buttons">
+            <button class="btn btn-muted btn-large" data-goto="m1">&larr; Back to Gear 1</button>
+            <button class="btn btn-primary btn-large" data-subtab-jump="m2-practical">Go to Test Drive &rarr;</button>
+          </div>
+        </div>
+        <div class="subtab" id="m2-practical">
+          <div class="slide-card">
+            <div class="slide-badge">Test Drive 2A</div>
+            <h2>Game: Classify the Cards</h2>
+            <p class="big-text">Read each card. Decide: is it <strong>Green</strong>, <strong>Yellow</strong>, or <strong>Red</strong>? Click the correct button. This uses dummy examples only.</p>
+            <div class="classify-game" id="classifyGame">
+              <!-- cards injected by JS -->
+            </div>
+            <div class="pb-actions">
+              <button class="btn btn-primary" id="btnCheckClassify">Check My Answers</button>
+              <button class="btn btn-muted" id="btnResetClassify">Reset Game</button>
+              <span class="score-text" id="classifyScore"></span>
+            </div>
+          </div>
+
+          <div class="slide-card">
+            <div class="slide-badge">Test Drive 2B</div>
+            <h2>Practice: Anonymise the Note</h2>
+            <p class="big-text">This note has sensitive details. Click <strong>Anonymise the Note</strong> to remove them. You can also edit the text yourself.</p>
+            <div class="anon-practice">
+              <div class="anon-box bad-anon">
+                <h3 class="bad-label">Original Note (Dummy)</h3>
+                <textarea id="anonInput" class="anon-textarea" rows="5">Mr. R. Kumar (Emp ID 20451) called about Order #BH-7781 for Customer XYZ Ltd. The quoted price is Rs. 18,50,000. Drawing No. DRG-44A was shared by email. Please check the delay at Gate 3.</textarea>
+              </div>
+              <div class="anon-actions">
+                <button class="btn btn-primary" id="btnAnonymise">Anonymise the Note</button>
+                <button class="btn btn-muted" id="btnResetAnon">Reset Note</button>
+              </div>
+              <div class="anon-box good-anon">
+                <h3 class="good-label">Anonymised Note (Safer for Practice)</h3>
+                <div id="anonOutput" class="anon-output">Click "Anonymise the Note" to see the safer version.</div>
+              </div>
+            </div>
+            <div class="callout callout-info" style="margin-top:16px;">
+              <strong>What was removed?</strong> Person name, employee ID, order number, customer name, price, and drawing number. The work problem (delay at Gate 3) is still clear.
+            </div>
+          </div>
+
+          <div class="slide-card reveal-card">
+            <div class="slide-badge">Test Drive 2C</div>
+            <h2>Pair Task: Rewrite an Unsafe Note</h2>
+            <p class="big-text">Read the dummy note below. In your pair, rewrite it so a trainee could use it as an AI example <strong>without any identifying detail</strong>.</p>
+            <div class="rewrite-box">
+              <p><strong>Unsafe dummy note:</strong></p>
+              <p class="rewrite-original">"Smt. A. Sharma (Emp 33012) from Vendor ABC Suppliers complained that PO No. 5567 for Rs. 9,80,000 was delayed at Receipt Gate 2. Her mobile number is 98xxxxx123."</p>
+              <p><strong>Your safer version (type below):</strong></p>
+              <textarea id="rewriteInput" class="anon-textarea" rows="4" placeholder="Write your anonymised version here..."></textarea>
+              <div class="pb-actions"><button class="btn btn-primary btn-small" id="btnRewriteCheck">Check My Rewrite</button></div>
+              <div id="rewriteFeedback" class="quiz-feedback"></div>
+            </div>
+            <div class="trainer-note"><strong>Trainer note:</strong> There is no single perfect answer. Look for removal of name, employee ID, vendor name, PO number, price, and mobile number. Keep the problem: "a supply was delayed at Receipt Gate 2."</div>
+          </div>
+
+          <div class="nav-buttons">
+            <button class="btn btn-muted btn-large" data-subtab-jump="m2-blueprint">&larr; Back to Blueprint</button>
+            <button class="btn btn-primary btn-large" data-subtab-jump="m2-check">Go to Service Check &rarr;</button>
+          </div>
+        </div>
+
+        <div class="subtab" id="m2-check">
+          <div class="slide-card">
+            <div class="slide-badge">Service Check</div>
+            <h2>Quick Check: Safe or Not Safe?</h2>
+            <p class="big-text">For each item, decide if it is safe to put into an outside AI tool.</p>
+
+            <div class="quiz-block">
+              <p class="quiz-q"><span class="q-badge">Q1</span> A public BHEL product brochure from the website.</p>
+              <div class="quiz-options">
+                <label class="quiz-option"><input type="radio" name="q2_1" value="a"> Generally safer (public information), but still use care.</label>
+                <label class="quiz-option"><input type="radio" name="q2_1" value="b"> Never share anything at all, even public.</label>
+              </div>
+              <button class="btn btn-primary btn-small quiz-check" data-quiz="q2_1" data-answer="a" data-explain="Correct. Public information is generally safer. But still avoid mixing it with confidential details.">Check Answer</button>
+              <div class="quiz-feedback" id="q2_1-feedback"></div>
+            </div>
+
+            <div class="quiz-block">
+              <p class="quiz-q"><span class="q-badge">Q2</span> A customer drawing with project number and price.</p>
+              <div class="quiz-options">
+                <label class="quiz-option"><input type="radio" name="q2_2" value="a"> Safe if I remove my name only.</label>
+                <label class="quiz-option"><input type="radio" name="q2_2" value="b"> Not safe for outside AI. It is confidential/restricted.</label>
+              </div>
+              <button class="btn btn-primary btn-small quiz-check" data-quiz="q2_2" data-answer="b" data-explain="Correct. Customer drawings, project numbers, and prices are sensitive. Do not upload them to outside AI tools.">Check Answer</button>
+              <div class="quiz-feedback" id="q2_2-feedback"></div>
+            </div>
+
+            <div class="quiz-block">
+              <p class="quiz-q"><span class="q-badge">Q3</span> You want help writing a report. What is the best way?</p>
+              <div class="quiz-options">
+                <label class="quiz-option"><input type="radio" name="q2_3" value="a"> Paste the full real report with names and prices.</label>
+                <label class="quiz-option"><input type="radio" name="q2_3" value="b"> Use dummy or anonymised data, and follow BHEL IT policy.</label>
+              </div>
+              <button class="btn btn-primary btn-small quiz-check" data-quiz="q2_3" data-answer="b" data-explain="Correct. Use dummy or anonymised data. Follow BHEL IT policy and use approved tools for official work.">Check Answer</button>
+              <div class="quiz-feedback" id="q2_3-feedback"></div>
+            </div>
+          </div>
+
+          <div class="slide-card takeaway-card">
+            <div class="slide-badge">Gear 2 Takeaway</div>
+            <h2>Remember This</h2>
+            <p class="big-text"><strong>When in doubt, keep it out.</strong> If data is not clearly safe, do not put it in an outside AI tool.</p>
+          </div>
+
+          <div class="nav-buttons">
+            <button class="btn btn-muted btn-large" data-subtab-jump="m2-practical">&larr; Back to Practical</button>
+            <button class="btn btn-primary btn-large" data-goto="m3">Next: Gear 3 &rarr;</button>
+          </div>
+        </div>
+      </section>
+      <!-- MODULE 3 -->
+      <section class="page" id="page-m3">
+        <div class="module-header">
+          <p class="eyebrow">Gear 3 &bull; 50 Minutes &bull; Second Half</p>
+          <h1>Functional Use Cases</h1>
+          <p class="module-lead">Now we find a real use for AI in your own work. We will map a process and make a simple Use-Case Canvas.</p>
+          <div class="module-meta">
+            <span class="meta-chip">Blueprint: 15 min</span>
+            <span class="meta-chip">Test Drive: 35 min</span>
+          </div>
+        </div>
+
+        <div class="subnav">
+          <button class="subnav-btn active" data-subtab="m3-blueprint">Blueprint</button>
+          <button class="subnav-btn" data-subtab="m3-practical">Test Drive (Practical)</button>
+        </div>
+
+        <div class="subtab active" id="m3-blueprint">
+          <div class="slide-card">
+            <div class="slide-badge">Blueprint 1</div>
+            <h2>Process Mapping = Assembly Line Flow</h2>
+            <p class="big-text">A process map is a simple flow. Step by step. It shows where work starts, where it gets stuck, and where AI can help.</p>
+            <div class="flow-strip">
+              <div class="flow-step"><div class="flow-num">1</div><p>Receive<br>Material</p></div>
+              <div class="flow-arrow">&rarr;</div>
+              <div class="flow-step"><div class="flow-num">2</div><p>Inspect /<br>Check</p></div>
+              <div class="flow-arrow">&rarr;</div>
+              <div class="flow-step"><div class="flow-num">3</div><p>Record in<br>Register / Excel</p></div>
+              <div class="flow-arrow">&rarr;</div>
+              <div class="flow-step"><div class="flow-num">4</div><p>Make<br>Report</p></div>
+              <div class="flow-arrow">&rarr;</div>
+              <div class="flow-step flow-step-ai"><div class="flow-num">&#9733;</div><p>AI can help<br>here</p></div>
+            </div>
+            <div class="callout callout-info">
+              <strong>Good places for AI help:</strong> summarising notes, making a first draft report, sorting data, finding repeated delays, making a checklist.
+            </div>
+          </div>
+
+          <div class="slide-card">
+            <div class="slide-badge">Blueprint 2</div>
+            <h2>The Use-Case Canvas (Job Card for AI)</h2>
+            <p class="big-text">Before using AI, fill a simple job card. This keeps the idea clear and safe.</p>
+            <div class="canvas-preview">
+              <div class="canvas-preview-item"><strong>1. My problem</strong><span>What repeated work wastes time?</span></div>
+              <div class="canvas-preview-item"><strong>2. Who benefits</strong><span>Which team/person gets help?</span></div>
+              <div class="canvas-preview-item"><strong>3. Input (safe)</strong><span>What dummy/anonymised data will go in?</span></div>
+              <div class="canvas-preview-item"><strong>4. Output I want</strong><span>Table, summary, checklist, draft?</span></div>
+              <div class="canvas-preview-item"><strong>5. Human check</strong><span>How will I verify the answer?</span></div>
+              <div class="canvas-preview-item"><strong>6. Time saved</strong><span>How many minutes/hours can it save?</span></div>
+            </div>
+          </div>
+
+          <div class="slide-card">
+            <div class="slide-badge">Blueprint 3</div>
+            <h2>Example Ideas (Mechanical / Office Work)</h2>
+            <div class="ideas-grid">
+              <div class="idea-card"><h3>Maintenance</h3><p>Summarise daily breakdown notes into a weekly report.</p></div>
+              <div class="idea-card"><h3>Quality</h3><p>Find the top defect type from a dummy rejection sheet.</p></div>
+              <div class="idea-card"><h3>Stores</h3><p>Make a checklist for material issue from a standard process.</p></div>
+              <div class="idea-card"><h3>Planning</h3><p>Draft a meeting agenda from bullet points.</p></div>
+              <div class="idea-card"><h3>Purchase Support</h3><p>Compare 3 dummy quotations in a table.</p></div>
+              <div class="idea-card"><h3>HR / Admin</h3><p>Turn rough notes into a clean circular draft.</p></div>
+            </div>
+            <p class="small-note">All examples must use dummy or anonymised data during practice.</p>
+          </div>
+
+          <div class="slide-card reveal-card">
+            <div class="slide-badge">Blueprint 4</div>
+            <h2>How to Find Your Own Use Case</h2>
+            <p class="big-text">Ask these four questions about your daily work. The answers become your use-case canvas.</p>
+            <div class="task-list">
+              <div class="task-item"><span class="task-num">1</span><div><h3>What do I repeat every day or week?</h3><p>Example: typing the same summary, copying figures, writing the same checklist.</p></div></div>
+              <div class="task-item"><span class="task-num">2</span><div><h3>What takes longer than it should?</h3><p>Example: formatting a table, writing a clean paragraph from rough notes.</p></div></div>
+              <div class="task-item"><span class="task-num">3</span><div><h3>Is the input data safe to use?</h3><p>Apply the Gear 2 check. If not safe, make a dummy version for practice.</p></div></div>
+              <div class="task-item"><span class="task-num">4</span><div><h3>How will I know the AI output is correct?</h3><p>Name your check: totals, dates, item names, and a quick read by a human.</p></div></div>
+            </div>
+            <div class="callout callout-info"><strong>Start small.</strong> A 10-minute saving each day is nearly an hour a week. That is a good first use case.</div>
+          </div>
+
+          <div class="slide-card reveal-card">
+            <div class="slide-badge">Blueprint 5</div>
+            <h2>Where AI Should NOT Make the Decision</h2>
+            <div class="do-dont-grid">
+              <div class="do-card">
+                <h3>&#10003; AI Can Prepare</h3>
+                <ul>
+                  <li>Draft a report from your notes.</li>
+                  <li>Sort a dummy list into categories.</li>
+                  <li>Suggest a checklist from a standard process.</li>
+                </ul>
+              </div>
+              <div class="dont-card">
+                <h3>&#10007; Human Must Decide</h3>
+                <ul>
+                  <li>Final quality acceptance or rejection.</li>
+                  <li>Safety clearance and permit decisions.</li>
+                  <li>Approval of prices, vendors, or disciplinary action.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="nav-buttons">
+            <button class="btn btn-muted btn-large" data-goto="m2">&larr; Back to Gear 2</button>
+            <button class="btn btn-primary btn-large" data-subtab-jump="m3-practical">Go to Test Drive &rarr;</button>
+          </div>
+        </div>
+
+        <div class="subtab" id="m3-practical">
+          <div class="slide-card">
+            <div class="slide-badge">Test Drive 3</div>
+            <h2>Build Your Use-Case Canvas</h2>
+            <p class="big-text">Work in pairs. Pick one small task from your own area. Fill this canvas. Keep it simple. Use dummy/anonymised data only.</p>
+
+            <div class="canvas-form" id="canvasForm">
+              <div class="canvas-row">
+                <label class="canvas-field"><span class="canvas-label">1. My problem / repeated work</span>
+                  <textarea id="ucProblem" rows="3" placeholder="Example: Making weekly breakdown summary takes too much time."></textarea></label>
+                <label class="canvas-field"><span class="canvas-label">2. Who faces this problem?</span>
+                  <textarea id="ucWho" rows="3" placeholder="Example: Maintenance engineer and supervisor."></textarea></label>
+              </div>
+              <div class="canvas-row">
+                <label class="canvas-field"><span class="canvas-label">3. Input I will give (safe / dummy / anonymised)</span>
+                  <textarea id="ucInput" rows="3" placeholder="Example: Dummy breakdown log with date, machine type, delay hours. No real IDs."></textarea></label>
+                <label class="canvas-field"><span class="canvas-label">4. Output I want from AI</span>
+                  <textarea id="ucOutput" rows="3" placeholder="Example: A table and 5 bullet point summary for weekly review."></textarea></label>
+              </div>
+              <div class="canvas-row">
+                <label class="canvas-field"><span class="canvas-label">5. How will I check the answer? (Human review)</span>
+                  <textarea id="ucCheck" rows="3" placeholder="Example: I will check totals, dates, and compare with the original sheet."></textarea></label>
+                <label class="canvas-field"><span class="canvas-label">6. Time / effort saved (rough estimate)</span>
+                  <textarea id="ucTime" rows="3" placeholder="Example: 30 minutes per week."></textarea></label>
+              </div>
+              <div class="canvas-row">
+                <label class="canvas-field full"><span class="canvas-label">My Prompt (using W-W-F-C)</span>
+                  <textarea id="ucPrompt" rows="3" placeholder="Example: You are a maintenance engineer. Summarise this dummy breakdown log into a weekly report table and 5 bullets. Do not add new reasons."></textarea></label>
+              </div>
+            </div>
+
+            <div class="pb-actions">
+              <button class="btn btn-primary" id="btnPreviewCanvas">Preview My Canvas</button>
+              <button class="btn btn-accent" id="btnPrintCanvas">Print My Canvas</button>
+              <button class="btn btn-muted" id="btnClearCanvas">Clear</button>
+              <button class="btn btn-muted" id="btnExampleCanvas">Load Example</button>
+              <span class="small-note" id="canvasNote"></span>
+            </div>
+          </div>
+
+          <div class="slide-card" id="canvasPreviewCard">
+            <div class="slide-badge">Your Canvas Preview</div>
+            <h2>Use-Case Canvas (Job Card)</h2>
+            <div class="canvas-print" id="canvasPrintArea">
+              <div class="canvas-print-header">
+                <h3>AI Use-Case Canvas</h3>
+                <p>Digital Engine Workshop &bull; BHEL Training</p>
+              </div>
+              <div class="canvas-print-grid">
+                <div class="cp-item"><div class="cp-label">1. Problem / Repeated Work</div><div class="cp-value" id="cpProblem">—</div></div>
+                <div class="cp-item"><div class="cp-label">2. Who Faces This Problem</div><div class="cp-value" id="cpWho">—</div></div>
+                <div class="cp-item"><div class="cp-label">3. Safe Input (Dummy / Anonymised)</div><div class="cp-value" id="cpInput">—</div></div>
+                <div class="cp-item"><div class="cp-label">4. Output Wanted</div><div class="cp-value" id="cpOutput">—</div></div>
+                <div class="cp-item"><div class="cp-label">5. Human Check / Validation</div><div class="cp-value" id="cpCheck">—</div></div>
+                <div class="cp-item"><div class="cp-label">6. Time / Effort Saved</div><div class="cp-value" id="cpTime">—</div></div>
+                <div class="cp-item cp-full"><div class="cp-label">Prompt (W-W-F-C)</div><div class="cp-value" id="cpPrompt">—</div></div>
+              </div>
+              <div class="canvas-print-footer">
+                <span>Safety check: I used only dummy / anonymised data.</span>
+                <span>Signature: ____________________</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="slide-card">
+            <div class="slide-badge">Group Share</div>
+            <h2>1-Minute Sharing</h2>
+            <p class="big-text">Each pair tells the group:</p>
+            <ul class="big-list">
+              <li><span class="li-icon good">1</span> What is your problem?</li>
+              <li><span class="li-icon good">2</span> What output do you want from AI?</li>
+              <li><span class="li-icon good">3</span> How will you check it?</li>
+            </ul>
+            <div class="trainer-note"><strong>Trainer note:</strong> Appreciate every idea. No idea is too small. A 10-minute saving every day is a big saving in a year.</div>
+          </div>
+
+          <div class="slide-card reveal-card">
+            <div class="slide-badge">Test Drive 3B</div>
+            <h2>Prompt Clinic &mdash; Fix the Weak Prompt</h2>
+            <p class="big-text">Here is a weak prompt. In your pair, improve it using W-W-F-C. Type your improved version below.</p>
+            <div class="rewrite-box">
+              <p><strong>Weak prompt:</strong></p>
+              <p class="rewrite-original">"Write something about stores."</p>
+              <p><strong>Your improved prompt (W-W-F-C):</strong></p>
+              <textarea id="clinicInput" class="anon-textarea" rows="4" placeholder="Who? Work? Format? Check?"></textarea>
+              <div class="pb-actions"><button class="btn btn-primary btn-small" id="btnClinicCheck">Check My Prompt</button></div>
+              <div id="clinicFeedback" class="quiz-feedback"></div>
+            </div>
+            <div class="trainer-note"><strong>Trainer hint:</strong> Look for four parts: a role (e.g. store keeper), a clear task, a format (table/bullets), and a safety check (no new numbers, dummy data only).</div>
+          </div>
+
+          <div class="nav-buttons">
+            <button class="btn btn-muted btn-large" data-subtab-jump="m3-blueprint">&larr; Back to Blueprint</button>
+            <button class="btn btn-primary btn-large" data-goto="m4">Next: Gear 4 &rarr;</button>
+          </div>
+        </div>
+      </section>
+      <!-- MODULE 4 -->
+      <section class="page" id="page-m4">
+        <div class="module-header">
+          <p class="eyebrow">Gear 4 &bull; 45 Minutes &bull; Second Half</p>
+          <h1>Responsible AI &amp; Collaboration</h1>
+          <p class="module-lead">AI is a powerful tool. Like any powerful machine, it needs safe use, human control, and good teamwork.</p>
+          <div class="module-meta">
+            <span class="meta-chip">Blueprint: 15 min</span>
+            <span class="meta-chip">Test Drive: 15 min</span>
+            <span class="meta-chip">Collaboration: 15 min</span>
+          </div>
+        </div>
+
+        <div class="subnav">
+          <button class="subnav-btn active" data-subtab="m4-blueprint">Blueprint</button>
+          <button class="subnav-btn" data-subtab="m4-practical">Test Drive (Practical)</button>
+          <button class="subnav-btn" data-subtab="m4-collab">Collaboration Wall</button>
+        </div>
+
+        <div class="subtab active" id="m4-blueprint">
+          <div class="slide-card">
+            <div class="slide-badge">Blueprint 1</div>
+            <h2>Human Review = Inspector's Stamp</h2>
+            <p class="big-text">AI can prepare a draft. But the human expert must check and approve it.</p>
+            <div class="analogy-grid">
+              <div class="analogy-card">
+                <div class="analogy-icon">
+                  <svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true"><rect x="10" y="12" width="44" height="32" rx="4" fill="#E8F1F5" stroke="#2B3A42" stroke-width="2"/><text x="18" y="34" font-size="16" fill="#2B5F7A" font-family="monospace">AI</text></svg>
+                </div>
+                <h3>AI Makes Draft</h3>
+                <p>Fast, helpful, but can make mistakes.</p>
+              </div>
+              <div class="analogy-arrow">&rarr;</div>
+              <div class="analogy-card">
+                <div class="analogy-icon">
+                  <svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true"><circle cx="32" cy="22" r="10" fill="#F2D4B8" stroke="#2B3A42" stroke-width="2"/><path d="M14 56c0-10 8-18 18-18s18 8 18 18" fill="#7FA3B5" stroke="#2B3A42" stroke-width="2"/><path d="M42 38l4 4 8-10" stroke="#2E8B57" stroke-width="3" fill="none"/></svg>
+                </div>
+                <h3>Human Checks</h3>
+                <p>Reads, verifies numbers, confirms logic.</p>
+              </div>
+              <div class="analogy-arrow">&rarr;</div>
+              <div class="analogy-card highlight-card">
+                <div class="analogy-icon">
+                  <svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true"><rect x="14" y="14" width="36" height="42" rx="3" fill="#FFF9E6" stroke="#2B3A42" stroke-width="2"/><circle cx="40" cy="44" r="10" fill="none" stroke="#2E8B57" stroke-width="2.5"/><text x="33" y="48" font-size="10" fill="#2E8B57" font-weight="bold">OK</text></svg>
+                </div>
+                <h3>Final Approval</h3>
+                <p>The responsible person signs / sends / uses it.</p>
+              </div>
+            </div>
+            <div class="callout callout-warn">
+              <strong>Remember:</strong> If an AI answer goes into a report, email, or decision &mdash; <strong>you are responsible</strong> for checking it.
+            </div>
+          </div>
+
+          <div class="slide-card">
+            <div class="slide-badge">Blueprint 2</div>
+            <h2>IP and Copyright &mdash; Respect Other People's Work</h2>
+            <p class="big-text">Just like we should not copy someone else's drawing and put our name on it, we must respect IP and copyright when using AI.</p>
+            <div class="do-dont-grid">
+              <div class="do-card">
+                <h3>&#10003; Do</h3>
+                <ul>
+                  <li>Use AI to create your own draft from your own idea.</li>
+                  <li>Give credit if you use someone else's content.</li>
+                  <li>Check if an image/text is allowed to be used.</li>
+                  <li>Use BHEL-approved tools and follow company rules.</li>
+                </ul>
+              </div>
+              <div class="dont-card">
+                <h3>&#10007; Don't</h3>
+                <ul>
+                  <li>Do not copy another company's report/text as your own.</li>
+                  <li>Do not paste confidential drawings into outside AI tools.</li>
+                  <li>Do not assume AI output is free of copyright issues.</li>
+                  <li>Do not share sensitive work in public AI chats.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="slide-card">
+            <div class="slide-badge">Blueprint 3</div>
+            <h2>Good Collaboration</h2>
+            <div class="check-grid">
+              <div class="check-item"><div class="check-icon">&#129309;</div><h3>Share Good Prompts</h3><p>Share what worked with your team (using dummy data only).</p></div>
+              <div class="check-item"><div class="check-icon">&#128221;</div><h3>Share Learnings</h3><p>Tell others what mistakes AI made and how you caught them.</p></div>
+              <div class="check-item"><div class="check-icon">&#128737;</div><h3>Share Safely</h3><p>Use approved channels. Remove confidential data first.</p></div>
+              <div class="check-item"><div class="check-icon">&#128161;</div><h3>Start Small</h3><p>Try one small use case. Improve it. Then share.</p></div>
+            </div>
+          </div>
+
+          <div class="slide-card reveal-card">
+            <div class="slide-badge">Blueprint 4</div>
+            <h2>Bias &amp; Wrong Confidence</h2>
+            <p class="big-text">AI writes in a confident voice, even when it is wrong. This is like a "new apprentice" who sounds sure but has not checked the gauge.</p>
+            <div class="trap-grid">
+              <div class="trap-card">
+                <h3>Confident Wrong Answer</h3>
+                <p>It may give a neat table with a wrong total. The confident tone can fool us. <strong>Habit:</strong> recalculate yourself.</p>
+              </div>
+              <div class="trap-card">
+                <h3>Missing Viewpoint</h3>
+                <p>If your notes mention only one shift, AI may "assume" that is the whole story. <strong>Habit:</strong> check if data covers all shifts/sites.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="nav-buttons">
+            <button class="btn btn-muted btn-large" data-goto="m3">&larr; Back to Gear 3</button>
+            <button class="btn btn-primary btn-large" data-subtab-jump="m4-practical">Go to Test Drive &rarr;</button>
+          </div>
+        </div>
+        <div class="subtab" id="m4-practical">
+          <div class="slide-card">
+            <div class="slide-badge">Test Drive 4</div>
+            <h2>Inspection Game: Find the 3 Mistakes</h2>
+            <p class="big-text">An AI wrote this draft report from dummy data. It has <strong>3 problems</strong>. Click the problems you can find. Then reveal the answer.</p>
+
+            <div class="report-mock">
+              <div class="report-mock-header">AI Draft Report (Dummy) &mdash; Pump Rejection Summary</div>
+              <div class="report-body" id="reportBody">
+                <p><span class="report-line" data-issue="none">Subject: Monthly Pump Rejection Summary (Dummy Data)</span></p>
+                <p><span class="report-line" data-issue="issue1">In June, the highest rejection was 15 units in March. The total rejected units were 60.</span></p>
+                <p><span class="report-line" data-issue="issue2">The main reason for rejection was machine overheating and poor operator training.</span></p>
+                <p><span class="report-line" data-issue="none">Recommendation: Focus on P-100 in March and review the process.</span></p>
+                <p><span class="report-line" data-issue="issue3">Note: This paragraph is copied from an external website report: "BHEL achieved excellence through quality manufacturing and world-class engineering practices..." (no source mentioned).</span></p>
+              </div>
+            </div>
+
+            <div class="pb-actions">
+              <button class="btn btn-accent" id="btnRevealReport">Reveal the 3 Problems</button>
+              <button class="btn btn-muted" id="btnResetReport">Reset</button>
+            </div>
+
+            <div class="mistake-box" id="reportMistakes" style="display:none;">
+              <h3>The 3 Problems</h3>
+              <ul class="big-list">
+                <li><span class="li-icon bad">&#10007;</span> <strong>Wrong numbers:</strong> Total rejected is 54 (not 60). Also the sentence is confusingly written. Always verify totals and wording.</li>
+                <li><span class="li-icon bad">&#10007;</span> <strong>Guessed reason / hallucination:</strong> "Machine overheating and poor operator training" is not in the data. AI invented a reason.</li>
+                <li><span class="li-icon bad">&#10007;</span> <strong>Copyright / copying risk:</strong> The last paragraph is copied from another source without credit. Do not copy others' content as your own.</li>
+                <li><span class="li-icon good">&#10003;</span> <strong>Good habit:</strong> Check numbers, check facts, check source/copyright, then approve.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="slide-card">
+            <div class="slide-badge">Quick Reflection</div>
+            <h2>Responsible AI Checklist</h2>
+            <p class="big-text">Before you use an AI answer, tick these boxes.</p>
+            <div class="checklist" id="respChecklist">
+              <label class="checklist-item"><input type="checkbox" class="resp-check"> I used only safe / dummy / anonymised data.</label>
+              <label class="checklist-item"><input type="checkbox" class="resp-check"> I checked the numbers and facts.</label>
+              <label class="checklist-item"><input type="checkbox" class="resp-check"> I checked for guessed or made-up points.</label>
+              <label class="checklist-item"><input type="checkbox" class="resp-check"> I checked copyright / source / copying risk.</label>
+              <label class="checklist-item"><input type="checkbox" class="resp-check"> A human has reviewed and approved the final answer.</label>
+            </div>
+            <div class="checklist-status" id="checklistStatus">Tick the boxes as you review.</div>
+          </div>
+
+          <div class="slide-card reveal-card">
+            <div class="slide-badge">Test Drive 4B</div>
+            <h2>Three IP situations &mdash; What Would You Do?</h2>
+            <div class="trap-grid">
+              <div class="trap-card">
+                <h3>Situation 1</h3>
+                <p>A colleague copies a paragraph from an external website into a BHEL report and does not mention the source. <strong>Answer:</strong> Not okay. Credit the source or write in your own words.</p>
+              </div>
+              <div class="trap-card">
+                <h3>Situation 2</h3>
+                <p>You ask AI to "write a report in the style of Company X's annual report". <strong>Answer:</strong> Be careful. Do not copy others' protected content or brand style.</p>
+              </div>
+              <div class="trap-card">
+                <h3>Situation 3</h3>
+                <p>You write your own summary from your own dummy data with AI's help, then check each fact. <strong>Answer:</strong> This is the good way. Your idea, your check, your responsibility.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="nav-buttons">
+            <button class="btn btn-muted btn-large" data-subtab-jump="m4-blueprint">&larr; Back to Blueprint</button>
+            <button class="btn btn-primary btn-large" data-subtab-jump="m4-collab">Go to Collaboration Wall &rarr;</button>
+          </div>
+        </div>
+
+        <div class="subtab" id="m4-collab">
+          <div class="slide-card">
+            <div class="slide-badge">Collaboration</div>
+            <h2>Good Practices Wall</h2>
+            <p class="big-text">Each pair shares one useful prompt or one learning. Write it here. (Use dummy data only.)</p>
+            <div class="wall-form">
+              <label class="pb-field"><span class="pb-label">Team / Name (optional)</span>
+                <input type="text" id="wallName" placeholder="Example: Maintenance Pair 1" /></label>
+              <label class="pb-field"><span class="pb-label">Our good prompt / learning</span>
+                <textarea id="wallText" rows="3" placeholder="Example: We used W-W-F-C to summarise a dummy breakdown log. We also learned to check totals."></textarea></label>
+              <div class="pb-actions">
+                <button class="btn btn-primary" id="btnAddWall">Add to Wall</button>
+                <button class="btn btn-muted" id="btnClearWall">Clear Wall</button>
+              </div>
+            </div>
+            <div class="wall-cards" id="wallCards">
+              <div class="wall-empty" id="wallEmpty">No cards yet. Add the first good practice.</div>
+            </div>
+          </div>
+
+          <div class="slide-card takeaway-card">
+            <div class="slide-badge">Gear 4 Takeaway</div>
+            <h2>Remember This</h2>
+            <p class="big-text">AI is the assistant. <strong>You are the responsible engineer.</strong></p>
+            <p class="big-text">Share good practices. Protect data. Check before you trust.</p>
+          </div>
+
+          <div class="nav-buttons">
+            <button class="btn btn-muted btn-large" data-subtab-jump="m4-practical">&larr; Back to Practical</button>
+            <button class="btn btn-primary btn-large" data-goto="closing">Go to Closing &rarr;</button>
+          </div>
+        </div>
+      </section>
+      <!-- CLOSING -->
+      <section class="page" id="page-closing">
+        <div class="module-header">
+          <p class="eyebrow">Closing &bull; 15 Minutes</p>
+          <h1>Closing: Service Complete</h1>
+          <p class="module-lead">Let us review what we learned and take one small promise for Monday.</p>
+        </div>
+
+        <div class="slide-card">
+          <div class="slide-badge">Recap</div>
+          <h2>What We Learned Today</h2>
+          <div class="recap-grid">
+            <div class="recap-card"><div class="recap-gear">1</div><h3>LLMs &amp; AI for Data</h3><p>AI is a fast apprentice. Use <strong>W-W-F-C</strong>. Always check the answer.</p></div>
+            <div class="recap-card"><div class="recap-gear">2</div><h3>Data Classification</h3><p>Green / Yellow / Red. When in doubt, keep it out. Anonymise before sharing.</p></div>
+            <div class="recap-card"><div class="recap-gear">3</div><h3>Functional Use Cases</h3><p>Find one small repeated task. Make a Use-Case Canvas. Start small.</p></div>
+            <div class="recap-card"><div class="recap-gear">4</div><h3>Responsible AI</h3><p>Human review is final. Respect IP/copyright. Share safe practices.</p></div>
+          </div>
+        </div>
+
+        <div class="slide-card">
+          <div class="slide-badge">Final Game</div>
+          <h2>Rapid Fire: Safe or Unsafe?</h2>
+          <div class="rapid-grid" id="rapidGame">
+            <div class="rapid-item" data-correct="unsafe">
+              <p>Paste a customer drawing into a public AI tool.</p>
+              <div class="rapid-actions"><button class="btn btn-small btn-safe">Safe</button><button class="btn btn-small btn-unsafe">Unsafe</button></div>
+              <div class="rapid-feedback"></div>
+            </div>
+            <div class="rapid-item" data-correct="safe">
+              <p>Use dummy rejection data to practice making a summary.</p>
+              <div class="rapid-actions"><button class="btn btn-small btn-safe">Safe</button><button class="btn btn-small btn-unsafe">Unsafe</button></div>
+              <div class="rapid-feedback"></div>
+            </div>
+            <div class="rapid-item" data-correct="unsafe">
+              <p>Send an AI-written report to your boss without checking numbers.</p>
+              <div class="rapid-actions"><button class="btn btn-small btn-safe">Safe</button><button class="btn btn-small btn-unsafe">Unsafe</button></div>
+              <div class="rapid-feedback"></div>
+            </div>
+            <div class="rapid-item" data-correct="safe">
+              <p>Use W-W-F-C to write a clear prompt and then verify the result.</p>
+              <div class="rapid-actions"><button class="btn btn-small btn-safe">Safe</button><button class="btn btn-small btn-unsafe">Unsafe</button></div>
+              <div class="rapid-feedback"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-card">
+          <div class="slide-badge">My Commitment</div>
+          <h2>One Small Promise</h2>
+          <p class="big-text">Write one thing you will try, and one thing you will never do.</p>
+          <div class="commit-grid">
+            <label class="canvas-field"><span class="canvas-label">On Monday, I will try this:</span>
+              <textarea id="commitTry" rows="3" placeholder="Example: I will use W-W-F-C to draft a meeting summary using dummy data."></textarea></label>
+            <label class="canvas-field"><span class="canvas-label">I will never do this:</span>
+              <textarea id="commitNever" rows="3" placeholder="Example: I will never paste confidential BHEL data into an outside AI tool."></textarea></label>
+          </div>
+          <div class="pb-actions">
+            <button class="btn btn-primary" id="btnPrintCommit">Print My Commitment</button>
+          </div>
+          <div class="commit-print" id="commitPrintArea">
+            <h3>My AI Commitment Card</h3>
+            <p><strong>On Monday, I will try:</strong> <span id="cpTry">—</span></p>
+            <p><strong>I will never do this:</strong> <span id="cpNever">—</span></p>
+            <p><strong>Name:</strong> ____________________ &nbsp;&nbsp; <strong>Date:</strong> ____________________</p>
+          </div>
+        </div>
+
+        <div class="slide-card reveal-card">
+          <div class="slide-badge">After The Session</div>
+          <h2>Your 30-Day Practice Plan</h2>
+          <div class="plan-grid">
+            <div class="plan-card"><span class="plan-day">Day 1-7</span><h3>Try One Small Task</h3><p>Use W-W-F-C on dummy data. Write a 5-line summary. Check it yourself.</p></div>
+            <div class="plan-card"><span class="plan-day">Day 8-14</span><h3>Teach a Colleague</h3><p>Show one prompt pattern. Remind them: never paste real data.</p></div>
+            <div class="plan-card"><span class="plan-day">Day 15-21</span><h3>Keep a Good-Prompt List</h3><p>Save the prompts that worked. Share with your team on approved channels.</p></div>
+            <div class="plan-card"><span class="plan-day">Day 22-30</span><h3>Review &amp; Improve</h3><p>What saved time? What went wrong? Improve your checklist and continue.</p></div>
+          </div>
+        </div>
+
+        <div class="slide-card closing-banner">
+          <h2>Service Complete!</h2>
+          <p class="big-text">You have completed the Digital Engine Workshop. Keep learning, keep checking, and keep sharing good practices.</p>
+          <p class="big-text"><strong>AI is your assistant. You are the engineer in charge.</strong></p>
+          <button class="btn btn-primary btn-large" data-goto="home">Back to Home</button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="footer">
+    <span>Digital Engine Workshop &bull; 4-Hour AI Training &bull; Built for classroom presentation</span>
+    <span class="footer-right">Use dummy data only &bull; Follow BHEL IT Policy</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
