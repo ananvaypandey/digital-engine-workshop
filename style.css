@@ -82,6 +82,7 @@ input, textarea { font-family: inherit; font-size: 1rem; }
 .btn-large { padding: 14px 28px; font-size: 1.05rem; }
 .btn-safe { background: #DDF3E6; color: #1E6B40; border-color: #A9D8BC; }
 .btn-unsafe { background: #FBE3E1; color: #A33D36; border-color: #F0B9B5; }
+a.btn { text-decoration: none; cursor: pointer; }
 
 /* ============ LAYOUT ============ */
 .layout { display: flex; min-height: calc(100vh - 90px); }
@@ -192,7 +193,6 @@ input, textarea { font-family: inherit; font-size: 1rem; }
 .callout { padding: 16px 20px; border-radius: 12px; font-size: 1rem; margin-top: 16px; line-height: 1.6; }
 .callout-warn { background: #FFF8E6; border: 1px solid #F0DDA5; color: #6A5308; }
 .callout-info { background: #EDF6FA; border: 1px solid #CFE2EC; color: #2E5568; }
-.trainer-note { margin-top: 18px; padding: 14px 18px; background: #F3F8F4; border-left: 5px solid #6AAA7F; border-radius: 0 10px 10px 0; font-size: 0.95rem; color: #3F5E49; }
 .question-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 20px 0; }
 .q-card { background: #F7FAFC; border: 1px solid #DCE8EE; border-radius: 14px; padding: 20px; }
 .q-num { width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: #3A2800; display: flex; align-items: center; justify-content: center; font-weight: 800; margin-bottom: 10px; }
@@ -245,6 +245,12 @@ input, textarea { font-family: inherit; font-size: 1rem; }
 .cell-input { width: 90px; padding: 8px 10px; border: 2px solid #C9D9E2; border-radius: 8px; font-size: 1rem; font-weight: 700; color: #264657; background: #FFFDF7; }
 .cell-input:focus { outline: none; border-color: #6FA7C0; background: #fff; }
 .table-actions { display: flex; gap: 12px; align-items: center; margin: 14px 0 20px; flex-wrap: wrap; }
+.excel-download-card { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin: 16px 0 8px; padding: 18px 20px; background: #F1F8F5; border: 2px solid #B9DCCB; border-radius: 14px; }
+.excel-download-icon { font-size: 2.2rem; line-height: 1; }
+.excel-download-text { flex: 1 1 320px; }
+.excel-download-text h3 { margin: 0 0 6px; color: #1E6B40; }
+.excel-download-text p { margin: 0 0 6px; line-height: 1.6; }
+.excel-download-card a.btn { white-space: nowrap; }
 .sim-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 10px; }
 .ai-response { padding: 20px; border-radius: 12px; min-height: 160px; font-size: 0.98rem; line-height: 1.7; }
 .weak-response { background: #FCF6F5; border: 1px solid #ECD3D1; color: #5C3B3A; }
@@ -458,7 +464,7 @@ input, textarea { font-family: inherit; font-size: 1rem; }
 /* ============ PRINT ============ */
 @media print {
   body { background: #fff; font-size: 14pt; }
-  .topbar, .sidebar, .footer, .subnav, .nav-buttons, .timer-box, .btn, .pb-actions, .table-actions, .anon-actions, .trainer-note, .no-print { display: none !important; }
+  .topbar, .sidebar, .footer, .subnav, .nav-buttons, .timer-box, .btn, .pb-actions, .table-actions, .anon-actions, .excel-download-card, .no-print { display: none !important; }
   .layout { display: block; }
   .main { padding: 0; }
   .page { display: none !important; }

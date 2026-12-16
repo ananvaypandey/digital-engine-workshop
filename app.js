@@ -125,7 +125,9 @@
   const tableBody = document.getElementById('dataTableBody');
   const defaultRows = [
     ['January','P-100',120,6], ['February','P-100',140,9], ['March','P-100',130,15],
-    ['April','P-200',150,7], ['May','P-200',160,12], ['June','P-200',155,5]
+    ['April','P-200',150,7], ['May','P-200',160,12], ['June','P-200',155,5],
+    ['July','P-300',145,10], ['August','P-300',170,8], ['September','P-300',165,14],
+    ['October','P-100',150,6], ['November','P-200',175,9], ['December','P-300',160,7]
   ];
 
   function getTableData() {
@@ -267,31 +269,6 @@
     else if (score === 2) text.textContent = 'Score: 2 / 4 — Good. Review the answers and try again.';
     else text.textContent = 'Score: ' + score + ' / 4 — Good try. Review the answers and try again.';
   });
-
-  // ---------- Module 2: Policy save ----------
-  const policyText = document.getElementById('policyText');
-  const policyKey = 'dew_policy_notes';
-  const defaultPolicy = policyText.value;
-  function loadPolicy() {
-    try {
-      const saved = localStorage.getItem(policyKey);
-      if (saved) { policyText.value = saved; document.getElementById('policySaveNote').textContent = 'Loaded saved notes from this browser.'; }
-    } catch (e) { /* ignore */ }
-  }
-  document.getElementById('btnSavePolicy').addEventListener('click', () => {
-    try {
-      localStorage.setItem(policyKey, policyText.value);
-      document.getElementById('policySaveNote').textContent = 'Saved in this browser.';
-    } catch (e) {
-      document.getElementById('policySaveNote').textContent = 'Could not save (browser storage blocked). You can still copy the text.';
-    }
-  });
-  document.getElementById('btnResetPolicy').addEventListener('click', () => {
-    policyText.value = defaultPolicy;
-    try { localStorage.removeItem(policyKey); } catch(e) {}
-    document.getElementById('policySaveNote').textContent = 'Reset to draft.';
-  });
-  loadPolicy();
 
   // ---------- Module 2: Classify game ----------
   const classifyItems = [
